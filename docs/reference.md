@@ -62,13 +62,17 @@ tabula view /path/to/repo --open
 just tabula-view
 ```
 
-`view` writes `.tabula/index.html` as a self-contained, offline table of current
-cards, sections, cited source paths, byte freshness, review assertions, test
-evidence and diagnostics. The view uses the same bounded Rust inspection and
-receipt comparison as the other commands. It does not fetch links, execute
-project code, change a receipt or acknowledge a review. Card text is escaped
-rather than interpreted as HTML. Search and status filters work locally; the
-initial table is also useful without JavaScript.
+`view` writes `.tabula/index.html` as a self-contained, offline page. It explains
+in plain words what each file in `.tabula` does, renders every registered card
+with section notes on cited source paths, byte freshness and review assertions,
+and lists changed paths, test evidence and diagnostics. The view uses the same
+bounded Rust inspection and receipt comparison as the other commands. It does not
+fetch links, execute project code, change a receipt or acknowledge a review.
+Card Markdown is rendered with the bounded dialect below; raw HTML is escaped
+rather than interpreted. Local links are rebased onto the page, http, https and
+mailto links stay absolute, and other schemes and same-document anchors render
+as plain text. Links are followed only when clicked. Search and status filters
+work locally; the initial page is also complete without JavaScript.
 
 The file can be opened directly with `file://`; no server, build step, external
 font or network request is needed. The generation time identifies a snapshot,

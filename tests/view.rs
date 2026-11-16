@@ -26,7 +26,7 @@ fn view_observes_current_stale_and_missing_sources_without_updating_receipt() {
     let html = fs::read_to_string(root.join(view::OUTPUT)).unwrap();
     assert!(html.contains("Source or guide bytes have changed"));
     assert!(html.contains("README.md"));
-    assert!(html.contains("unreviewed"));
+    assert!(html.contains("badge neutral\">unreviewed"));
     fs::remove_file(root.join("README.md")).unwrap();
     assert_eq!(view::write(root).unwrap()["state"], "error");
     let html = fs::read_to_string(root.join(view::OUTPUT)).unwrap();
@@ -131,4 +131,54 @@ fn view_refuses_symlink_output_without_changing_receipt_or_target() {
     assert_eq!(view::write(root).unwrap_err().kind, "unsafe");
     assert_eq!(fs::read(outside.path()).unwrap(), b"untouched");
     assert_eq!(fs::read(root.join(".tabula/state.json")).unwrap(), baseline);
+}
+
+#[test]
+fn guide_markdown_is_rendered_and_tabula_files_are_explained() {
+    let dir = fixture();
+    let root = dir.path();
+    fs::create_dir(root.join("src")).unwrap();
+    fs::write(root.join("src/lib.rs"), "pub fn f() {}\n").unwrap();
+    fs::create_dir(root.join(".tabula/topics")).unwrap();
+    fs::write(
+        root.join(".tabula/cards.json"),
+        r#"{"version":1,"cards":[{"id":"core","path":"topics/core.md"}]}"#,
+    )
+    .unwrap();
+    fs::write(
+        root.join(".tabula/ENTRY.md"),
+        "# Fixture\n\nA **bold** guide; see the [core topic](topics/core.md).\n\n## Main flow\n\n- The [source](../README.md) explains `a<b`.\n- Second item\n\n```sh\njust check\n```\n",
+    )
+    .unwrap();
+    fs::write(
+        root.join(".tabula/topics/core.md"),
+        "# Core\n\nThe [library][lib] is small.\n\n[lib]: ../../src/lib.rs\n",
+    )
+    .unwrap();
+    view::write(root).unwrap();
+    let html = fs::read_to_string(root.join(view::OUTPUT)).unwrap();
+    assert!(html.contains(
+        "<p>A <strong>bold</strong> guide; see the <a class=\"source\" href=\"topics/core.md\""
+    ));
+    assert!(html.contains("<ul><li>The <a class=\"source\" href=\"../README.md\" title=\"../README.md\">source</a> explains <code>a&lt;b</code>.</li><li>Second item</li></ul>"));
+    assert!(html.contains("<pre class=\"example\" data-lang=\"sh\"><code>just check</code></pre>"));
+    assert!(html.contains("href=\"topics/../../src/lib.rs\""));
+    assert!(!html.contains("[lib]:"));
+    assert!(html.contains("<code class=\"file-name\">.tabula/cards.json</code><span class=\"file-kind\">written by people"));
+    assert!(html.contains("Lists 1 topic card<"));
+    assert!(html.contains("<code class=\"file-name\">.tabula/topics/core.md</code>"));
+    assert!(html.contains("Not created yet. Run <code>tabula update .</code>"));
+    operations::update(root, false, &[]).unwrap();
+    let html = fs::read_to_string(root.join(view::OUTPUT)).unwrap();
+    assert!(html.contains("Receipt version 3 · remembers 2 files"));
+}
+
+#[test]
+fn missing_optional_registry_is_explained_as_absent() {
+    let dir = fixture();
+    let root = dir.path();
+    view::write(root).unwrap();
+    let html = fs::read_to_string(root.join(view::OUTPUT)).unwrap();
+    assert!(html.contains("<li class=\"file absent\"><div class=\"file-head\"><code class=\"file-name\">.tabula/cards.json</code><span class=\"file-kind\">optional"));
+    assert!(html.contains("<li class=\"file absent\"><div class=\"file-head\"><code class=\"file-name\">.tabula/state.json</code>"));
 }

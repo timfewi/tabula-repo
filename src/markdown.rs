@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 fn re(p: &str) -> Regex {
     Regex::new(p).unwrap()
 }
-fn st(t: &[char]) -> String {
+pub(crate) fn st(t: &[char]) -> String {
     t.iter().collect()
 }
 fn blank(t: &[char]) -> Vec<char> {
@@ -13,12 +13,12 @@ fn blank(t: &[char]) -> Vec<char> {
         .map(|c| if *c == '\n' { '\n' } else { ' ' })
         .collect()
 }
-fn unescape(s: &str) -> String {
+pub(crate) fn unescape(s: &str) -> String {
     re(r##"\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])"##)
         .replace_all(s, "$1")
         .into_owned()
 }
-fn label(s: &str) -> String {
+pub(crate) fn label(s: &str) -> String {
     casefold(
         &unescape(s)
             .split(is_space)
@@ -27,7 +27,7 @@ fn label(s: &str) -> String {
             .join(" "),
     )
 }
-fn html(s: &str) -> String {
+pub(crate) fn entities(s: &str) -> String {
     let mut out = String::new();
     let chars: Vec<char> = s.chars().collect();
     let mut i = 0;
@@ -120,7 +120,7 @@ fn html(s: &str) -> String {
     }
     out
 }
-fn code(t: &[char], start: usize) -> (usize, bool) {
+pub(crate) fn code(t: &[char], start: usize) -> (usize, bool) {
     let mut end = start;
     while end < t.len() && t[end] == '`' {
         end += 1;
@@ -147,7 +147,7 @@ fn code(t: &[char], start: usize) -> (usize, bool) {
     }
     (end, false)
 }
-fn bracket(t: &[char], start: usize) -> Result<usize> {
+pub(crate) fn bracket(t: &[char], start: usize) -> Result<usize> {
     let mut depth = 1;
     let mut i = start + 1;
     while i < t.len() {
@@ -180,7 +180,7 @@ fn bracket(t: &[char], start: usize) -> Result<usize> {
         "unclosed link label; escape literal brackets or use inline code",
     ))
 }
-fn destination(t: &[char], start: usize, inline: bool) -> Result<(String, usize)> {
+pub(crate) fn destination(t: &[char], start: usize, inline: bool) -> Result<(String, usize)> {
     let mut i = start;
     while i < t.len() && is_space(t[i]) {
         i += 1;
@@ -263,9 +263,9 @@ fn destination(t: &[char], start: usize, inline: bool) -> Result<(String, usize)
             "malformed reference definition; use one destination and optional title",
         ));
     }
-    Ok((html(&unescape(&target)), i))
+    Ok((entities(&unescape(&target)), i))
 }
-fn lines(t: &[char]) -> Vec<Vec<char>> {
+pub(crate) fn lines(t: &[char]) -> Vec<Vec<char>> {
     let mut result = vec![];
     let mut start = 0;
     let mut i = 0;

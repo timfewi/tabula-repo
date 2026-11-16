@@ -8,6 +8,7 @@ mod json;
 pub mod markdown;
 pub mod operations;
 pub mod project;
+mod prose;
 pub mod receipts;
 pub mod storage;
 pub mod view;

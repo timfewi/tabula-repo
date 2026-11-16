@@ -14,7 +14,7 @@ fn with_view_command(text: &str) -> String {
         "    import-test         Record a caller-supplied test result from stdin.\n",
         concat!(
             "    import-test         Record a caller-supplied test result from stdin.\n",
-            "    view                Generate an offline HTML table of the current guide state.\n",
+            "    view                Generate an offline HTML page explaining the guide state.\n",
         ),
     )
 }

@@ -81,6 +81,14 @@ with `ERR_BLOCKED_BY_ADMINISTRATOR`, so runtime checks used identical HTML throu
 a local read-only HTTP server; direct local-file opening remains unverified in
 this environment.
 
+The view was later redesigned as an explanatory tablet page with rendered card
+Markdown, replacing the table layout described above. Local Linux x86-64
+verification of the redesign passed formatting, Clippy with warnings denied and
+all 88 Rust tests. New tests cover rendered card Markdown, rebased local links,
+inert unsafe schemes and same-document anchors, escaped raw HTML and the plain
+explanations of present and absent `.tabula` files. The browser checks above
+predate the redesign and were not repeated for it.
+
 All four generated scaffold templates were exercised with the native CLI through
 update, current check, the actual Just recipe, a source edit and stale check/view.
 Generated files were ignored by Git and viewing preserved the receipt bytes.

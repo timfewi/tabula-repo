@@ -7,53 +7,312 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
 <title><!--TABULA:PROJECT--> · Tabula</title>
 <style>
-:root{--paper:#f6f4ed;--ink:#252922;--muted:#686d61;--rule:#d6d8ca;--orange:#bc3e14;--green:#32604a;--wash:#edece3;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}a{color:inherit}main{max-width:1496px;margin:0 auto;padding:38px 48px 32px}.masthead{display:flex;align-items:center;justify-content:space-between;padding-bottom:23px;border-bottom:1px solid var(--ink);gap:24px}.brand{display:flex;align-items:center;gap:13px;font-family:var(--mono);font-size:18px;font-weight:750;letter-spacing:.12em}.mark{width:27px;height:27px;display:grid;grid-template-columns:repeat(2,1fr);gap:2px}.mark i{background:var(--ink)}.mark i:last-child{background:var(--orange)}.eyebrow,.folio{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.folio{color:var(--muted);text-align:right}.hero{padding:34px 0 26px;display:flex;align-items:flex-start;justify-content:space-between;gap:32px}.eyebrow{margin:0 0 12px;color:var(--muted)}h1{font-weight:550;font-size:clamp(30px,4vw,50px);line-height:1.12;letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}.hero p{max-width:680px;color:var(--muted);margin:15px 0 0;font-size:15px}.hero-status{padding-top:8px;flex-shrink:0}.badge{font:11px/1.4 var(--mono);display:inline-block;white-space:nowrap;padding:4px 8px;border:1px solid var(--rule);background:#f0f0e8;border-radius:3px;color:#545b4f}.badge.good{border-color:#b5c7b7;background:#e5ece2;color:var(--green)}.badge.attention{border-color:#dfa991;background:#f7e8dc;color:#91320f}.hero-status .badge{font-size:13px;padding:7px 13px}.summary{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin:0 0 34px;background:#faf9f4}.stat{padding:19px 22px;border-right:1px solid var(--rule)}.stat:last-child{border-right:0}.stat strong{font:32px/1.1 var(--mono);letter-spacing:-.06em;font-weight:500}.stat .fraction{font-size:15px;color:var(--muted);letter-spacing:0}.stat-label{display:block;margin:8px 0 0;font:11px var(--mono);text-transform:uppercase;letter-spacing:.055em;color:var(--muted)}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 13px}h2{font-size:17px;font-weight:650;letter-spacing:-.02em;margin:0}h2 .number{font:11px var(--mono);color:var(--orange);margin-right:10px}.hint{font-size:12px;color:var(--muted);margin:0}.filters{display:flex;align-items:end;gap:12px;padding:14px 0 17px}.filters[hidden]{display:none}.field{display:flex;flex-direction:column;gap:5px}.field:first-child{flex:1;max-width:420px}.field label{font:11px var(--mono);color:var(--muted)}input,select{font:13px var(--sans);border:1px solid #aaaF9e;background:#faf9f4;color:var(--ink);border-radius:3px;min-height:38px;padding:7px 10px}input{width:100%}input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}.filter-count{margin:0 0 9px auto;font:11px var(--mono);color:var(--muted)}.table-wrap{overflow:auto;border:1px solid var(--rule);background:#faf9f4}table{width:100%;border-collapse:collapse;text-align:left}thead{background:var(--wash)}th,td{padding:16px 18px;vertical-align:top;border-bottom:1px solid var(--rule);font-weight:400}thead th{font:10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);padding-top:11px;padding-bottom:11px}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}tbody th{width:44%}.sections-table{min-width:750px}.sections-table td:last-child{width:29%}.sections-table th[scope=row]{font-weight:550}details summary{cursor:pointer;line-height:1.5;padding-right:12px;overflow-wrap:anywhere}details[open] summary{margin-bottom:12px}.prose{font:12px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px;padding:12px;border-left:2px solid var(--rule);background:var(--paper);max-height:360px;overflow:auto}.location{display:block;color:var(--muted);font-size:11px;margin-top:7px;overflow-wrap:anywhere}.section-id{display:block;font:10px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:4px;font-weight:400}code{font:11px/1.65 var(--mono);overflow-wrap:anywhere}.paths{list-style:none;margin:0;padding:0}.paths li+li{margin-top:5px}.muted{color:var(--muted);font-size:12px}.empty{padding:24px 18px;color:var(--muted);font-size:13px}.no-results{padding:20px;background:#faf9f4;border:1px solid var(--rule);border-top:0;color:var(--muted);margin:0}.secondary{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:34px}.secondary section{min-width:0}.compact th,.compact td{padding:12px 15px}.compact{min-width:400px}.changed{padding:16px 18px;border:1px solid var(--rule);background:#faf9f4;max-height:280px;overflow:auto}.changed p{margin:0}.tests-section{margin-top:34px}.tests-table{min-width:680px}.tests-table th[scope=row]{width:34%}.diagnostics-section{margin-top:30px;padding:21px 0;border-top:1px solid var(--rule)}.diagnostics{list-style:none;padding:0;margin:16px 0 0}.diagnostics li{display:flex;align-items:flex-start;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}.diagnostic-kind{font:11px var(--mono);color:var(--orange);min-width:80px;padding-top:3px}.diagnostics p{margin:3px 0 0;color:var(--muted);font-size:13px}footer{border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-start;gap:28px;padding-top:18px;margin-top:10px;color:var(--muted);font-size:11px}footer p{margin:0;max-width:570px}footer code{font-size:11px;color:var(--ink)}.timestamp{display:block;margin-top:6px;font-family:var(--mono)}[hidden]{display:none!important}
-@media(max-width:760px){main{padding:22px 18px}.masthead{gap:12px;padding-bottom:18px}.brand{font-size:15px}.folio{font-size:9px}.hero{padding:26px 0 22px;gap:16px}.hero p{font-size:13px}.hero-status .badge{font-size:11px;padding:6px 9px}.summary{grid-template-columns:repeat(2,1fr);margin-bottom:27px}.stat{padding:16px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}.stat strong{font-size:27px}.stat-label{font-size:10px}.section-heading{align-items:flex-start;gap:12px}.hint{font-size:11px;max-width:46%;text-align:right}.filters{flex-wrap:wrap;gap:10px}.field:first-child{min-width:150px}.field label{font-size:10px}.filter-count{width:100%;margin:1px 0 0}.secondary{grid-template-columns:1fr;gap:26px;margin-top:27px}.tests-section{margin-top:27px}footer{flex-direction:column;gap:14px}.diagnostic-kind{min-width:66px}}
-@media print{main{padding:12px}.filters,footer .refresh{display:none!important}body{background:white;font-size:10px}.table-wrap{overflow:visible}.sections-table,.tests-table,.compact{min-width:0}.secondary{grid-template-columns:1fr}th,td{padding:10px}.summary{margin-bottom:20px}.prose{max-height:none}details:not([open]) .prose{display:none}}
-</style>
-<style>
-.scroll-hint{display:none}.table-wrap:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-@media(max-width:760px){.scroll-hint{display:block;margin:0 0 10px;color:var(--muted);font:11px/1.5 var(--mono)}}
+:root{
+--wall:#1c1813;--wall-2:#2b241c;--bronze:#c7a165;--bronze-dim:#a88a5a;
+--stone-1:#efe8d8;--stone-2:#e3d8c0;--stone-3:#d6c8aa;
+--ink:#33291d;--carved:#463725;--muted:#5f523f;--groove:rgba(84,62,34,.34);--shine:rgba(255,252,242,.7);
+--rubric:#94351c;--patina:#2f6150;--slate:#5c5446;
+--wax:#3a2c1f;--wax-ink:#f1e3c2;--wood:#6a4b2b;
+--display:"Cinzel","Trajan Pro","Trajan","Optima","Candara","Palatino Linotype","Book Antiqua",Palatino,serif;
+--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+--stone:radial-gradient(ellipse at 14% 12%,rgba(255,255,255,.5),transparent 42%),radial-gradient(ellipse at 88% 78%,rgba(120,92,52,.13),transparent 48%),radial-gradient(circle at 62% 30%,rgba(140,112,72,.07),transparent 22%),linear-gradient(112deg,transparent 46%,rgba(140,112,74,.09) 47%,transparent 49.5%),linear-gradient(74deg,transparent 70%,rgba(140,112,74,.07) 71%,transparent 72.5%),linear-gradient(165deg,var(--stone-1),var(--stone-2) 58%,var(--stone-3));
+}
+*{box-sizing:border-box}
+html{background:var(--wall)}
+body{margin:0;min-height:100vh;color:var(--stone-1);font:17px/1.7 var(--serif);background:radial-gradient(ellipse 90% 60% at 50% -10%,#3d3328,transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 7px),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px),var(--wall)}
+main{max-width:1180px;margin:0 auto;padding:56px 32px 40px}
+a{color:var(--rubric);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a:hover{text-decoration-style:solid}
+a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+code{font:.84em/1.5 var(--mono);overflow-wrap:anywhere;background:rgba(84,62,34,.08);border:1px solid rgba(84,62,34,.17);border-radius:3px;padding:.05em .35em}
+[hidden]{display:none!important}
+
+/* Carved letters */
+.carved{color:var(--carved);text-shadow:0 1px 0 var(--shine),0 -1px 0 rgba(60,40,18,.28)}
+.numeral{font-family:var(--display);color:var(--rubric);margin-right:.55em;letter-spacing:.06em}
+.ornament{display:flex;align-items:center;gap:14px;margin:18px auto 22px;max-width:420px;color:var(--rubric)}
+.ornament::before,.ornament::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--groove));box-shadow:0 1px 0 var(--shine)}
+.ornament::after{background:linear-gradient(270deg,transparent,var(--groove))}
+.ornament span{width:9px;height:9px;transform:rotate(45deg);background:var(--rubric);box-shadow:1px 1px 0 var(--shine)}
+
+/* Tabula ansata header */
+.plaque-wrap{filter:drop-shadow(0 22px 28px rgba(0,0,0,.55)) drop-shadow(0 2px 0 #7d6c51);margin:0 64px 56px}
+.plaque{position:relative;background:var(--stone);border-radius:3px;padding:14px;color:var(--ink)}
+.plaque::before,.plaque::after{content:"";position:absolute;top:14%;bottom:14%;width:64px;background:radial-gradient(circle at 42% 50%,#4b3b27 0 4px,#8a7655 4.5px 6px,transparent 6.5px),linear-gradient(160deg,var(--stone-1),var(--stone-3))}
+.plaque::before{right:100%;clip-path:polygon(100% 22%,0 0,0 100%,100% 78%)}
+.plaque::after{left:100%;clip-path:polygon(0 22%,100% 0,100% 100%,0 78%);background:radial-gradient(circle at 58% 50%,#4b3b27 0 4px,#8a7655 4.5px 6px,transparent 6.5px),linear-gradient(200deg,var(--stone-1),var(--stone-3))}
+.inscription{border:2px solid var(--groove);box-shadow:0 1px 0 var(--shine),inset 0 1px 0 var(--shine);padding:38px 48px 34px;text-align:center}
+.kicker{margin:0;font:600 13px/1.4 var(--display);letter-spacing:.42em;text-transform:uppercase;color:var(--rubric)}
+h1{margin:14px 0 0;font:600 clamp(30px,5.4vw,60px)/1.08 var(--display);letter-spacing:.07em;text-transform:uppercase;overflow-wrap:anywhere}
+.lede{margin:0 auto;max-width:640px;font-size:19px;font-style:italic;color:var(--muted)}
+.verdict{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px auto 0;max-width:760px;padding:16px 22px;background:rgba(255,255,255,.28);border:1px solid var(--groove);border-radius:2px;text-align:left}
+.verdict p{margin:0;font-size:15px;line-height:1.6}
+.verdict .badge{transform:rotate(-2deg);font-size:13px;padding:8px 14px 7px;flex-shrink:0}
+
+/* Seals */
+.badge,.seal{display:inline-block;font:700 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding:6px 10px 5px;border:1.5px solid currentColor;border-radius:2px;color:var(--slate);background:rgba(92,84,70,.07);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),inset 0 0 0 3px currentColor}
+.good{color:var(--patina);background:rgba(47,97,80,.09)}
+.attention{color:var(--rubric);background:rgba(148,53,28,.09)}
+
+/* Stone tablets */
+.tablet{position:relative;background:var(--stone);color:var(--ink);border-radius:3px;padding:46px 54px 42px;margin:0 0 40px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(84,62,34,.22),0 20px 34px rgba(0,0,0,.5),0 2px 0 #7d6c51}
+.tablet::before{content:"";position:absolute;inset:13px;border:1px solid var(--groove);box-shadow:0 1px 0 var(--shine),inset 0 1px 0 var(--shine);border-radius:2px;pointer-events:none}
+.tablet::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at left 26px top 26px,#9b7a43 0 2.5px,#5a431f 3px 3.6px,transparent 4.2px),radial-gradient(circle at right 26px top 26px,#9b7a43 0 2.5px,#5a431f 3px 3.6px,transparent 4.2px),radial-gradient(circle at left 26px bottom 26px,#9b7a43 0 2.5px,#5a431f 3px 3.6px,transparent 4.2px),radial-gradient(circle at right 26px bottom 26px,#9b7a43 0 2.5px,#5a431f 3px 3.6px,transparent 4.2px)}
+.tablet>h2{margin:0;text-align:center;font:600 clamp(20px,2.6vw,27px)/1.25 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.tablet>.ornament{margin-top:14px}
+.tablet>p,.tablet .intro p{max-width:760px;margin:0 auto 14px}
+.muted{color:var(--muted)}
+
+/* Intro */
+.intro{columns:2;column-gap:44px;max-width:none}
+.intro p{break-inside:avoid;margin:0 0 14px;max-width:none}
+.intro p:first-child::first-letter{float:left;font:600 58px/.82 var(--display);color:var(--rubric);margin:6px 10px 0 0;text-shadow:0 1px 0 var(--shine)}
+.census{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 0;border-top:2px solid var(--groove);box-shadow:inset 0 1px 0 var(--shine)}
+.census div{padding:20px 12px 4px;text-align:center}
+.census div+div{border-left:1px solid var(--groove)}
+.census strong{display:block;font:600 40px/1 var(--display);letter-spacing:.02em}
+.census .of{font-size:18px;color:var(--muted)}
+.census span{display:block;margin-top:9px;font:600 11px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* .tabula files */
+.files{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.file{padding:20px 22px 16px;background:rgba(255,255,255,.26);border:1px solid var(--groove);border-radius:2px;box-shadow:inset 0 1px 0 var(--shine),0 1px 0 var(--shine)}
+.file.absent{background:transparent;border-style:dashed;opacity:.78}
+.file-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.file-name{font-size:14px;font-weight:600;background:none;border:0;padding:0;color:var(--rubric)}
+.file-kind{font:600 10px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.file h3{margin:8px 0 6px;font:600 19px/1.3 var(--display);letter-spacing:.03em;color:var(--carved)}
+.file p{margin:0;font-size:15.5px;line-height:1.6}
+.file .file-meta{margin-top:12px;padding-top:9px;border-top:1px solid var(--groove);font:13px/1.5 var(--mono);color:var(--muted)}
+.file .file-meta code{font-size:12px}
+
+/* Wall band */
+.band{text-align:center;margin:62px 0 30px;color:var(--bronze)}
+.band h2{margin:0;font:600 clamp(22px,3vw,32px)/1.25 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);text-shadow:0 2px 0 #0d0b08,0 -1px 0 rgba(255,230,180,.18)}
+.band h2 .numeral{color:var(--bronze-dim)}
+.band p{max-width:720px;margin:12px auto 0;color:#d8cbb0;font-size:16.5px}
+.filters{display:flex;justify-content:center;align-items:end;gap:14px;flex-wrap:wrap;margin:26px auto 0}
+.field{display:flex;flex-direction:column;gap:6px;text-align:left}
+.field label{font:600 10px/1.3 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-dim)}
+input,select{font:15px var(--serif);min-height:42px;padding:8px 12px;color:var(--stone-1);background:linear-gradient(#2c251d,#231d16);border:1px solid #6b5636;border-radius:2px;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,230,180,.08)}
+input{width:min(340px,80vw)}
+input::placeholder{color:#8f7f63}
+.filter-count{margin:0 0 11px;font:13px var(--mono);color:var(--bronze-dim)}
+.no-results{text-align:center;color:#d8cbb0;margin:0 0 40px}
+
+/* Guide cards */
+.card-path{margin:0 0 6px;text-align:center;font:600 11px/1.5 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.card-path code{font:12px var(--mono);letter-spacing:0;text-transform:none}
+.passage{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:38px;padding:30px 0 28px;border-top:2px solid var(--groove);box-shadow:inset 0 1px 0 var(--shine)}
+.card .passage:first-of-type{border-top:0;box-shadow:none;padding-top:8px}
+.passage-text{min-width:0}
+.passage-text h2,.passage-text h3,.passage-text h4,.passage-text h5,.passage-text h6{font-family:var(--display);font-weight:600;color:var(--carved);text-shadow:0 1px 0 var(--shine),0 -1px 0 rgba(60,40,18,.25);letter-spacing:.05em;line-height:1.25;margin:0 0 14px}
+.passage-text h2{font-size:clamp(26px,3.4vw,36px);text-transform:uppercase;letter-spacing:.09em}
+.passage-text h3{font-size:23px}
+.passage-text h4{font-size:19px}
+.passage-text h5,.passage-text h6{font-size:16px;text-transform:uppercase;letter-spacing:.12em}
+.passage-text *+h3,.passage-text *+h4,.passage-text *+h5,.passage-text *+h6{margin-top:24px}
+.passage-text p{margin:0 0 14px}
+.passage-text ul,.passage-text ol{margin:0 0 16px;padding-left:1.4em}
+.passage-text li{margin:4px 0;padding-left:4px}
+.passage-text li::marker{color:var(--rubric);font-family:var(--display);font-weight:600}
+.passage-text hr{border:0;height:2px;margin:24px 0;background:var(--groove);box-shadow:0 1px 0 var(--shine)}
+.passage-text a.external::after{content:" ↗";font-size:.8em}
+.passage-text .link{border-bottom:1px dotted var(--muted)}
+.example{position:relative;margin:4px 0 18px;padding:20px 22px;overflow:auto;font:14px/1.65 var(--mono);color:var(--wax-ink);background:radial-gradient(ellipse at 30% 20%,rgba(255,220,160,.07),transparent 60%),linear-gradient(170deg,#43331f,var(--wax));border:7px solid var(--wood);border-radius:3px;box-shadow:inset 0 3px 8px rgba(0,0,0,.55),0 1px 0 var(--shine),0 0 0 1px #4a3420}
+.example code{font:inherit;background:none;border:0;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}
+.example[data-lang]::before{content:attr(data-lang);position:absolute;top:4px;right:10px;font:600 10px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:#bfa77c}
+.removed .erased{text-decoration:line-through;text-decoration-thickness:2px;opacity:.65}
+.marginalia{align-self:start;padding:16px 16px 12px;font-size:14px;line-height:1.5;background:rgba(255,255,255,.24);border:1px solid var(--groove);border-left:3px double var(--groove);border-radius:2px}
+.mark{margin:0 0 14px}
+.mark-label{display:block;margin:0 0 6px;font:600 10px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.mark p{margin:7px 0 0;color:var(--muted)}
+.sources summary{cursor:pointer;font-size:14px;color:var(--carved)}
+.sources[open] summary{margin-bottom:8px}
+.paths{list-style:none;margin:0;padding:0}
+.paths li+li{margin-top:5px}
+.paths code{font-size:12px}
+.section-id{margin:12px 0 0;padding-top:9px;border-top:1px solid var(--groove);font:600 10px/1.6 var(--display);letter-spacing:.14em;color:var(--muted)}
+.section-id code{font-size:11px;letter-spacing:0}
+.chiselled{text-align:center;font-style:italic}
+
+/* Lower tablets */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.pair .tablet{padding:40px 40px 36px}
+.tests{list-style:none;margin:0;padding:0}
+.tests li{padding:14px 0;border-top:1px solid var(--groove)}
+.tests li:first-child{border-top:0}
+.test-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.location{font:600 10px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.test-seals{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0 6px}
+.test-seals .mark-label{margin:0}
+.tests p{margin:0 0 6px;font-size:15px}
+.diagnostics{list-style:none;margin:0 auto;padding:0;max-width:860px}
+.diagnostics li{display:flex;gap:18px;padding:14px 0;border-top:1px solid var(--groove)}
+.diagnostics li:first-child{border-top:0}
+.diagnostic-kind{min-width:96px;padding-top:2px;font:600 11px/1.5 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--rubric)}
+.diagnostics p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:8px 0 0}
+.legend h3{margin:0 0 12px;font:600 15px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--carved);text-align:center}
+.legend dl{margin:0}
+.legend dt{margin:14px 0 6px}
+.legend dd{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+
+footer{display:flex;justify-content:space-between;gap:32px;margin:24px 0 0;padding:22px 4px 0;border-top:1px solid #4e4232;color:#b9a988;font-size:14px;line-height:1.6}
+footer p{margin:0;max-width:560px}
+footer code{color:var(--bronze);background:rgba(199,161,101,.08);border-color:rgba(199,161,101,.25)}
+.timestamp{display:block;margin-top:8px;font:12.5px var(--mono);color:var(--bronze-dim)}
+
+@media(max-width:860px){
+body{font-size:16px}
+main{padding:30px 16px 28px}
+.plaque-wrap{margin:0 26px 40px}
+.plaque::before,.plaque::after{width:26px}
+.plaque{padding:8px}
+.inscription{padding:26px 16px 22px}
+.kicker{letter-spacing:.24em;font-size:11px}
+.verdict{flex-direction:column;align-items:center;text-align:center;padding:14px}
+.tablet,.pair .tablet{padding:34px 22px 30px}
+.tablet::before{inset:8px}
+.tablet::after{display:none}
+.intro{columns:1}
+.census{grid-template-columns:repeat(2,1fr)}
+.census div:nth-child(3){border-left:0}
+.census div:nth-child(n+3){border-top:1px solid var(--groove)}
+.census strong{font-size:32px}
+.files,.pair,.legend{grid-template-columns:1fr}
+.passage{grid-template-columns:1fr;gap:16px}
+.diagnostics li{flex-direction:column;gap:4px}
+footer{flex-direction:column;gap:16px}
+}
+@media print{
+html,body{background:#fff}
+main{padding:0}
+.plaque-wrap{filter:none;margin:0 0 20px}
+.plaque::before,.plaque::after,.tablet::after,.filters{display:none!important}
+.tablet{box-shadow:none;border:1px solid #bbb;break-inside:avoid-page}
+.band,.band h2,.band p,footer{color:#333;text-shadow:none}
+.example{color:#222;background:#f4f1ea;border:1px solid #bbb;box-shadow:none}
+}
 </style>
 </head>
 <body>
 <main>
-<header class="masthead"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>TABULA</div><div class="folio">Repository field guide<br>Local snapshot / offline</div></header>
-<section class="hero" aria-labelledby="project-name"><div><p class="eyebrow">The current table</p><h1 id="project-name"><!--TABULA:PROJECT--></h1><p><!--TABULA:STATE-MESSAGE--></p></div><div class="hero-status"><!--TABULA:STATE--></div></section>
-<div class="summary" aria-label="Evidence overview">
-<div class="stat"><strong><!--TABULA:CURRENT-COUNT--><span class="fraction"> / <!--TABULA:SECTION-COUNT--></span></strong><span class="stat-label">Sections current</span></div>
-<div class="stat"><strong><!--TABULA:SOURCE-COUNT--></strong><span class="stat-label">Cited source files</span></div>
-<div class="stat"><strong><!--TABULA:REVIEWED-COUNT--><span class="fraction"> / <!--TABULA:SECTION-COUNT--></span></strong><span class="stat-label">Reviews acknowledged</span></div>
-<div class="stat"><strong><!--TABULA:TEST-COUNT--></strong><span class="stat-label">Test assertions recorded</span></div>
+<header class="plaque-wrap"><div class="plaque"><div class="inscription">
+<p class="kicker">Tabula · Repository guide</p>
+<h1 id="project-name" class="carved"><!--TABULA:PROJECT--></h1>
+<div class="ornament" aria-hidden="true"><span></span></div>
+<p class="lede"><!--TABULA:STATE-MESSAGE--></p>
+<div class="verdict"><!--TABULA:STATE--><p><strong>What to do next:</strong> <!--TABULA:NEXT-STEP--></p></div>
+</div></div></header>
+
+<section class="tablet" aria-labelledby="intro-heading">
+<h2 id="intro-heading" class="carved"><span class="numeral">I</span>What is this page?</h2>
+<div class="ornament" aria-hidden="true"><span></span></div>
+<div class="intro">
+<p>This repository keeps a small guide in its <code>.tabula</code> folder. People write it by hand to explain what the project does and how its parts fit together, and they link every explanation to the files it talks about.</p>
+<p>Tabula, the tool that made this page, remembers a fingerprint of each linked file. When a file changes, so does its fingerprint, and Tabula marks the explanations that point at it as <em>stale</em>: a sign that someone should read them again.</p>
+<p>A matching fingerprint only means “nothing changed”. It does not prove that an explanation is right or that tests pass. That is why a person can separately <em>confirm</em> a section, and why test results are kept apart.</p>
+<p>Tabula never runs the project’s code, never goes online and never rewrites the guide. This page is a snapshot of one moment; links open the files on this computer.</p>
 </div>
-<section aria-labelledby="sections-heading"><div class="section-heading"><h2 id="sections-heading"><span class="number">01</span>Guide sections</h2><p class="hint">Expand a heading to read the original guide text.</p></div>
-<div class="filters" id="filters" role="search" aria-label="Filter guide sections" hidden><div class="field"><label for="search">Find a section or source</label><input id="search" type="search" placeholder="Heading, card, source path…" autocomplete="off"></div><div class="field"><label for="freshness">Freshness</label><select id="freshness"><option value="all">All states</option><option value="current">Current</option><option value="stale">Stale</option><option value="removed">Removed</option><option value="unrecorded">Unrecorded</option></select></div><p class="filter-count" id="filter-count" aria-live="polite"></p></div>
-<p class="scroll-hint">Scroll sideways for freshness, reviews and sources.</p>
-<div class="table-wrap" role="region" aria-labelledby="sections-heading" tabindex="0"><table class="sections-table"><thead><tr><th scope="col">Section / location</th><th scope="col">Byte freshness</th><th scope="col">Human review</th><th scope="col">Source evidence</th></tr></thead><tbody><!--TABULA:SECTIONS--></tbody></table></div><p id="no-results" class="no-results" hidden>No sections match. Clear your search or choose another freshness state.</p></section>
-<div class="secondary"><section aria-labelledby="cards-heading"><div class="section-heading"><h2 id="cards-heading"><span class="number">02</span>Registered cards</h2></div><div class="table-wrap"><table class="compact"><thead><tr><th scope="col">Card</th><th scope="col">Sections</th><th scope="col">Bytes / limit</th></tr></thead><tbody><!--TABULA:CARDS--></tbody></table></div></section><section aria-labelledby="changed-heading"><div class="section-heading"><h2 id="changed-heading"><span class="number">03</span>Changed paths</h2><p class="hint">Compared with the saved receipt.</p></div><div class="changed"><!--TABULA:CHANGED--></div></section></div>
-<section class="tests-section" aria-labelledby="tests-heading"><div class="section-heading"><h2 id="tests-heading"><span class="number">04</span>Test evidence</h2><p class="hint">Caller assertions; no proof of execution.</p></div><div class="table-wrap"><table class="tests-table"><thead><tr><th scope="col">Check / provenance</th><th scope="col">Outcome</th><th scope="col">Source applicability</th><th scope="col">Recorded inputs</th></tr></thead><tbody><!--TABULA:TESTS--></tbody></table></div></section>
-<section class="diagnostics-section" aria-labelledby="diagnostics-heading"><h2 id="diagnostics-heading"><span class="number">05</span>Diagnostics</h2><!--TABULA:DIAGNOSTICS--></section>
-<footer><p>Fresh bytes do not establish that an explanation is correct or that tests passed. Review acknowledgements and test assertions remain separate from freshness.<span class="timestamp"><!--TABULA:RECEIPT--> · <span id="generated" data-epoch="<!--TABULA:GENERATED-->">Generated at Unix time <!--TABULA:GENERATED--> (UTC)</span></span></p><p class="refresh">This file is a snapshot. Refresh it with <code>tabula view .</code><br>Generate and open with <code>just tabula-view</code> or <code>tabula view . --open</code>.</p></footer>
+<div class="census" aria-label="The guide at a glance">
+<div><strong class="carved"><!--TABULA:CURRENT-COUNT--><span class="of"> / <!--TABULA:SECTION-COUNT--></span></strong><span>Sections unchanged</span></div>
+<div><strong class="carved"><!--TABULA:SOURCE-COUNT--></strong><span>Linked files</span></div>
+<div><strong class="carved"><!--TABULA:REVIEWED-COUNT--><span class="of"> / <!--TABULA:SECTION-COUNT--></span></strong><span>Confirmed by a person</span></div>
+<div><strong class="carved"><!--TABULA:TEST-COUNT--></strong><span>Test results noted</span></div>
+</div>
+</section>
+
+<section class="tablet" aria-labelledby="files-heading">
+<h2 id="files-heading" class="carved"><span class="numeral">II</span>What lives in .tabula</h2>
+<div class="ornament" aria-hidden="true"><span></span></div>
+<p class="muted">Every file in the folder has one job. The hand-written ones belong in Git; the generated ones are rebuilt by Tabula and stay on your machine.</p>
+<ol class="files"><!--TABULA:FILES--></ol>
+</section>
+
+<section aria-labelledby="guide-heading">
+<div class="band">
+<h2 id="guide-heading"><span class="numeral">III</span>The guide, as written</h2>
+<p>Here is the guide itself. Beside each part, a note says whether the files it talks about changed since the last update, whether a person has confirmed it, and which files it links to.</p>
+<div class="filters" id="filters" role="search" aria-label="Filter guide sections" hidden>
+<div class="field"><label for="search">Find a word or file</label><input id="search" type="search" placeholder="Heading, text, file path…" autocomplete="off"></div>
+<div class="field"><label for="freshness">Show sections</label><select id="freshness"><option value="all">All sections</option><option value="current">Unchanged</option><option value="stale">Stale</option><option value="removed">Removed</option><option value="unrecorded">Not yet recorded</option></select></div>
+<p class="filter-count" id="filter-count" aria-live="polite"></p>
+</div>
+</div>
+<!--TABULA:GUIDE-->
+<p id="no-results" class="no-results" hidden>No section matches. Clear the search or choose other sections.</p>
+</section>
+
+<div class="pair">
+<section class="tablet" aria-labelledby="changed-heading">
+<h2 id="changed-heading" class="carved"><span class="numeral">IV</span>What changed</h2>
+<div class="ornament" aria-hidden="true"><span></span></div>
+<!--TABULA:CHANGED-->
+</section>
+<section class="tablet" aria-labelledby="tests-heading">
+<h2 id="tests-heading" class="carved"><span class="numeral">V</span>Test results</h2>
+<div class="ornament" aria-hidden="true"><span></span></div>
+<p class="muted">Someone ran these tests and told Tabula the result. Tabula keeps the note but cannot prove the run happened.</p>
+<!--TABULA:TESTS-->
+</section>
+</div>
+
+<section class="tablet" aria-labelledby="diagnostics-heading">
+<h2 id="diagnostics-heading" class="carved"><span class="numeral">VI</span>Problems found</h2>
+<div class="ornament" aria-hidden="true"><span></span></div>
+<!--TABULA:DIAGNOSTICS-->
+</section>
+
+<section class="tablet" aria-labelledby="legend-heading">
+<h2 id="legend-heading" class="carved"><span class="numeral">VII</span>How to read the seals</h2>
+<div class="ornament" aria-hidden="true"><span></span></div>
+<div class="legend">
+<div><h3>Files</h3><dl>
+<dt><span class="seal good">current</span></dt><dd>The section and the files it links to are exactly as recorded.</dd>
+<dt><span class="seal attention">stale</span></dt><dd>Something changed since the last <code>tabula update</code>. Re-read the section.</dd>
+<dt><span class="seal attention">removed</span></dt><dd>The section is in the receipt but gone from the guide.</dd>
+<dt><span class="seal">unrecorded</span></dt><dd>No receipt yet, so nothing to compare.</dd>
+</dl></div>
+<div><h3>Review</h3><dl>
+<dt><span class="seal good">acknowledged</span></dt><dd>A person checked the text against the code and said “this is right”.</dd>
+<dt><span class="seal">unreviewed</span></dt><dd>Nobody has confirmed it yet. That is normal for new sections.</dd>
+<dt><span class="seal attention">invalidated</span></dt><dd>It was confirmed, then the text or its files changed.</dd>
+</dl></div>
+<div><h3>Tests</h3><dl>
+<dt><span class="seal good">pass</span> <span class="seal attention">fail</span></dt><dd>The outcome someone reported for a test they ran.</dd>
+<dt><span class="seal good">current</span></dt><dd>The tested files are unchanged since the result was noted.</dd>
+<dt><span class="seal attention">stale</span></dt><dd>The tested files changed afterwards, so the result may no longer apply.</dd>
+</dl></div>
+</div>
+</section>
+
+<footer><p>Unchanged fingerprints do not prove that an explanation is correct or that tests passed. Confirmations and test notes are kept separate from them.<span class="timestamp"><!--TABULA:RECEIPT--> · <span id="generated" data-epoch="<!--TABULA:GENERATED-->">Generated at Unix time <!--TABULA:GENERATED--> (UTC)</span></span></p><p class="refresh">This page does not update itself. Rebuild it with <code>tabula view .</code>, or rebuild and open it with <code>just tabula-view</code> or <code>tabula view . --open</code>.</p></footer>
 </main>
 <script>
 "use strict";
 const generated = document.getElementById("generated");
 const date = new Date(Number(generated.dataset.epoch) * 1000);
 if (!Number.isNaN(date.getTime())) generated.textContent = "Generated " + date.toLocaleString();
-const rows = Array.from(document.querySelectorAll("[data-section]"));
+const passages = Array.from(document.querySelectorAll("[data-section]"));
+const cards = Array.from(document.querySelectorAll("[data-card]"));
 const search = document.getElementById("search");
 const freshness = document.getElementById("freshness");
 const count = document.getElementById("filter-count");
 function filter() {
   const query = search.value.trim().toLocaleLowerCase();
   let visible = 0;
-  for (const row of rows) {
-    row.hidden = !(row.textContent.toLocaleLowerCase().includes(query) && (freshness.value === "all" || row.dataset.freshness === freshness.value));
-    if (!row.hidden) visible++;
+  for (const passage of passages) {
+    passage.hidden = !(passage.textContent.toLocaleLowerCase().includes(query) && (freshness.value === "all" || passage.dataset.freshness === freshness.value));
+    if (!passage.hidden) visible++;
   }
-  count.textContent = visible + " of " + rows.length + " sections";
-  document.getElementById("no-results").hidden = visible > 0 || rows.length === 0;
+  for (const card of cards) {
+    const own = card.querySelectorAll("[data-section]");
+    card.hidden = own.length > 0 && Array.from(own).every((passage) => passage.hidden);
+  }
+  count.textContent = visible + " of " + passages.length + " sections";
+  document.getElementById("no-results").hidden = visible > 0 || passages.length === 0;
 }
 search.addEventListener("input", filter);
 freshness.addEventListener("change", filter);

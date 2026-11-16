@@ -1,6 +1,6 @@
 usage: tabula view [-h] [--json] [--open] [root]
 
-Generate an offline HTML table of the current guide state without updating its receipt.
+Generate an offline HTML page that explains the current guide state without updating its receipt.
 
 positional arguments:
   root

@@ -15,7 +15,7 @@ positional arguments:
                         files.
     test-snapshot       Describe the source inputs for a separately run test.
     import-test         Record a caller-supplied test result from stdin.
-    view                Generate an offline HTML table of the current guide state.
+    view                Generate an offline HTML page explaining the guide state.
 
 options:
   -h, --help            show this help message and exit

@@ -66,8 +66,9 @@ tabula view . --open
 just tabula-view
 ```
 
-The paper-like table shows registered cards and sections, cited files, byte
-freshness, review assertions and test evidence. It needs no server, network or
+The page presents the guide as a set of stone tablets: card Markdown is rendered,
+each `.tabula` file is explained in plain words, and every section carries notes
+on cited files, byte freshness, review assertions and test evidence. It needs no server, network or
 external assets. It is a snapshot: rerun `view` after source changes to see their
 effect. Viewing preserves the receipt and never acknowledges a review.
 
@@ -85,7 +86,7 @@ Review the prose and run tests separately.
 | `tabula context . --files src/greet.js --max-bytes 4000` | Select complete relevant sections within a UTF-8 byte budget. |
 | `tabula test-snapshot . --files src/greet.js --json` | Describe source hashes for a separately run test. |
 | `tabula import-test . --json < result.json` | Record caller-supplied test metadata. |
-| `tabula view . --open` | Refresh the offline HTML table and request opening it in your browser. |
+| `tabula view . --open` | Refresh the offline HTML page and request opening it in your browser. |
 
 Add `--json` for scripts. `check` exits 0 for current bytes, 1 for stale bytes and
 2 for invalid input. Review acknowledgements and test assertions remain separate
