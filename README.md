@@ -75,6 +75,22 @@ effect. Viewing preserves the receipt and never acknowledges a review.
 **Fresh hashes do not prove that an explanation is correct or that tests passed.**
 Review the prose and run tests separately.
 
+### Working with coding agents
+
+You can share the following rule with every agent working on the repository
+by adding it to the project's instructions, such as `AGENTS.md`.
+
+> Read `.tabula/ENTRY.md` when working on a guided project. After editing a
+> card or a cited source, run `tabula check .` from the repository root.
+> If it reports stale sections, review each one against its sources and fix
+> the explanations as needed. If this checkout has no `.tabula/state.json`
+> yet, review all cards before recording the first baseline. After that
+> review, run `tabula update .` and confirm with `tabula check .`.
+
+The receipt covers the whole checkout. When several agents share a working
+tree, the agent integrating their changes records the baseline after all
+affected sections have been reviewed. Each clone maintains its own receipt.
+
 ## Commands
 
 | Command | Purpose |
