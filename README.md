@@ -77,8 +77,10 @@ Review the prose and run tests separately.
 
 ### Working with coding agents
 
-You can share the following rule with every agent working on the repository
-by adding it to the project's instructions, such as `AGENTS.md`.
+After creating a guide, `tabula init` prints a rule you can copy into
+`AGENTS.md` or your coding agent's project instructions. Tabula does not edit
+those files, and `init --json` does not include the suggestion. For an existing
+guide, add the following rule yourself:
 
 > Read `.tabula/ENTRY.md` when working on a guided project. After editing a
 > card or a cited source, run `tabula check .` from the repository root.

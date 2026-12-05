@@ -1,6 +1,48 @@
 #![forbid(unsafe_code)]
 use std::{fs, process::Command};
 
+#[test]
+fn init_suggests_agent_instructions_without_editing_them_or_changing_json() {
+    for json in [false, true] {
+        let temporary = tempfile::tempdir().unwrap();
+        let root = temporary.path();
+        let instructions = root.join("AGENTS.md");
+        fs::write(root.join("README.md"), "Source-backed project.\n").unwrap();
+        if !json {
+            fs::write(&instructions, "Existing project instructions.\n").unwrap();
+        }
+
+        let mut command = Command::new(env!("CARGO_BIN_EXE_tabula"));
+        command.args(["init", ".", "--purpose", "Fixture"]);
+        if json {
+            command.arg("--json");
+        }
+        let output = command.current_dir(root).env("PATH", "").output().unwrap();
+        let stdout = String::from_utf8(output.stdout).unwrap();
+        assert!(output.status.success(), "{stdout}");
+        assert!(output.stderr.is_empty());
+        if json {
+            let result: serde_json::Value = serde_json::from_str(&stdout).unwrap();
+            assert_eq!(result["status"], "created");
+            assert!(!stdout.contains("AGENTS.md"), "{stdout}");
+            assert!(!instructions.exists());
+        } else {
+            assert!(stdout.contains("add this to AGENTS.md"), "{stdout}");
+            assert!(
+                stdout.contains("[.tabula/ENTRY.md](.tabula/ENTRY.md)"),
+                "{stdout}"
+            );
+            for step in ["`tabula check .`", "`tabula update .`"] {
+                assert!(stdout.contains(step), "{stdout}");
+            }
+            assert_eq!(
+                fs::read_to_string(instructions).unwrap(),
+                "Existing project instructions.\n"
+            );
+        }
+    }
+}
+
 // Keep the reviewed legacy fixture immutable. The user-requested eighth command
 // has exactly these additive help/choice-list differences; all other bytes and
 // exit codes are still compared with the frozen CLI contract.

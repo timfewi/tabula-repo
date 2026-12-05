@@ -96,6 +96,14 @@ The scaffolder's 27 focused Python/Just tests and template integrity passed.
 Its full Nix/formatter gate remains unavailable here because Nix, nixfmt, Biome
 and project-check are not installed.
 
+## Agent discovery hint
+
+Local Linux x86-64 verification passed formatting, Clippy with warnings denied,
+and all 89 Rust tests. The CLI test confirms that successful text-mode `init`
+prints a copyable guide link without editing existing agent instructions.
+`init --json` emits no hint and does not create an instruction file. No live
+coding-agent discovery or execution was tested.
+
 ## Security and publication review
 
 These are separate evidence scopes:

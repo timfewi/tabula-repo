@@ -7,6 +7,8 @@ Tabula creates and checks portable repository guides. Start with the
 ## Guide engine
 
 The [CLI](../src/cli.rs) dispatches eight explicit commands to the Rust library.
+After a successful `init`, its text output suggests how to link the guide from
+agent instructions without editing those files or changing the JSON output.
 [Operations](../src/operations.rs) keep freshness, review and caller-supplied test
 assertions separate. The [card reader](../src/cards.rs) resolves registered cards
 using the bounded [Markdown parser](../src/markdown.rs).
@@ -38,6 +40,6 @@ archives and refuse overwrites. The [replay tests](../tests/reference.rs) compar
 frozen behavior and use POSIX `mkfifo` for named-pipe fixtures; the
 [checkout rule](../.gitattributes) preserves embedded help bytes on Windows.
 Automatic [CI](../.github/workflows/check.yml) runs only Ubuntu x86-64/ARM64,
-using Bun 1.4.2 for JavaScript adapters and Node.js 26 for npm compatibility.
+using Bun for JavaScript adapters and Node.js for npm compatibility.
 macOS and Windows remain manual build targets. [Verification](../docs/verification.md)
 distinguishes local results from hosted results and unexecuted publication checks.

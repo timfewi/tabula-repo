@@ -320,7 +320,17 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
         "stale" => 1,
         _ => 0,
     };
-    let output = context::render(&result, as_json);
+    let mut output = context::render(&result, as_json);
+    if command == "init" && code == 0 && !as_json {
+        output.push_str(concat!(
+            "\nTo make the guide discoverable, add this to AGENTS.md or your ",
+            "coding agent's project instructions:\n\n",
+            "Read [.tabula/ENTRY.md](.tabula/ENTRY.md) before editing. ",
+            "After changing a card or a cited file, run `tabula check .`. ",
+            "Review affected sections and correct the guide before running `tabula update .`. ",
+            "If there is no local baseline, review all cards before recording one.\n",
+        ));
+    }
     if command == "context" && max_bytes.is_some_and(|n| n <= 0 || output.len() > n as usize) {
         return (
             2,
