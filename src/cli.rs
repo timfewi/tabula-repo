@@ -1,5 +1,9 @@
 use crate::*;
-use std::{io::Read, path::PathBuf};
+use std::{
+    ffi::OsStr,
+    io::{Read, Write},
+    path::{Path, PathBuf},
+};
 const COMMANDS: &[&str] = &[
     "init",
     "update",
@@ -78,6 +82,18 @@ fn optional(text: &str) -> bool {
             .is_match(text)
 }
 pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
+    run_with_review(args, input, |_, _| {
+        Err(Error::new(
+            "Interactive review requires the tabula executable",
+        ))
+    })
+}
+
+fn run_with_review(
+    args: &[String],
+    input: &[u8],
+    start_review: impl FnOnce(&Path, bool) -> Result<()>,
+) -> (i32, String, String) {
     let Some(command) = args.first().map(String::as_str) else {
         return parse_error("", "the following arguments are required: command");
     };
@@ -113,6 +129,7 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
     let mut upgrade = false;
     let mut as_json = false;
     let mut open = false;
+    let mut serve_review = false;
     let mut max_bytes = None;
     let mut unknown = vec![];
     let mut i = 1;
@@ -140,7 +157,7 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
             "update" => options.extend(["--upgrade", "--review"]),
             "context" => options.extend(["--files", "--max-bytes"]),
             "test-snapshot" => options.push("--files"),
-            "view" => options.push("--open"),
+            "view" => options.extend(["--open", "--review"]),
             _ => {}
         }
         let matches: Vec<_> = options
@@ -162,7 +179,9 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
                 ),
             );
         }
-        if !positional && ["--help", "--json", "--upgrade", "--open"].contains(&option) {
+        let switch = ["--help", "--json", "--upgrade", "--open"].contains(&option)
+            || (command == "view" && option == "--review");
+        if !positional && switch {
             if let Some(value) = &inline {
                 return parse_error(
                     command,
@@ -182,6 +201,8 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
             upgrade = true;
         } else if !positional && option == "--open" && command == "view" {
             open = true;
+        } else if !positional && option == "--review" && command == "view" {
+            serve_review = true;
         } else if !positional
             && ((option == "--purpose" && command == "init")
                 || (option == "--max-bytes" && command == "context"))
@@ -272,6 +293,9 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
             &format!("unrecognized arguments: {}", unknown.join(" ")),
         );
     }
+    if serve_review && as_json {
+        return parse_error(command, "--review cannot be combined with --json");
+    }
     let result = (|| -> Result<V> {
         let root = PathBuf::from(root.as_deref().unwrap_or(".")).canonicalize()?;
         if !root.is_dir() {
@@ -289,10 +313,14 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
                 if !storage::safe_path(&root, ".tabula")?.is_dir() {
                     return Err(Error::new("no Tabula guide; use tabula init first"));
                 }
+                if serve_review {
+                    start_review(&root, open)?;
+                    return Ok(V::Null);
+                }
                 project::prepare(&root)?;
                 let mut result = view::write(&root)?;
                 if open {
-                    match open_view(&root) {
+                    match open_browser(root.join(view::OUTPUT).as_os_str()) {
                         Ok(()) => result["browser"] = json!("requested"),
                         Err(_) => {
                             result["browser"] = json!("unavailable");
@@ -306,6 +334,7 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
         }
     })();
     let result = match result {
+        Ok(V::Null) if serve_review => return (0, String::new(), String::new()),
         Ok(v) => v,
         Err(e) => {
             let mut v = json!({"status":"error"});
@@ -341,10 +370,7 @@ pub fn run(args: &[String], input: &[u8]) -> (i32, String, String) {
     (code, output, String::new())
 }
 
-fn open_view(root: &std::path::Path) -> std::io::Result<()> {
-    let path = root.join(view::OUTPUT);
-    // Use a fixed OS launcher with one path argument; never invoke a shell or
-    // evaluate a project command. Generation itself remains interpreter-free.
+fn open_browser(target: &OsStr) -> std::io::Result<()> {
     #[cfg(target_os = "macos")]
     let mut command = std::process::Command::new("/usr/bin/open");
     #[cfg(target_os = "windows")]
@@ -356,7 +382,7 @@ fn open_view(root: &std::path::Path) -> std::io::Result<()> {
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     let mut command = std::process::Command::new("xdg-open");
     let status = command
-        .arg(path)
+        .arg(target)
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
@@ -367,6 +393,29 @@ fn open_view(root: &std::path::Path) -> std::io::Result<()> {
         Err(std::io::Error::other("browser launcher failed"))
     }
 }
+fn serve_review(root: &Path, open: bool) -> Result<()> {
+    let server = review_server::ReviewServer::bind()?;
+    let url = server.url();
+    {
+        let mut stdout = std::io::stdout().lock();
+        writeln!(stdout, "Local review: {url}\nPress Ctrl+C to stop.")?;
+        stdout.flush()?;
+    }
+    if open {
+        let launch = std::thread::Builder::new().spawn(move || {
+            if let Err(e) = open_browser(OsStr::new(&url)) {
+                eprintln!("tabula: cannot open the browser: {e}; open the printed URL manually");
+            }
+        });
+        if let Err(e) = launch {
+            eprintln!(
+                "tabula: cannot start the browser launcher: {e}; open the printed URL manually"
+            );
+        }
+    }
+    server.serve(root)
+}
+
 pub fn main() -> i32 {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     let mut input = vec![];
@@ -376,9 +425,40 @@ pub fn main() -> i32 {
             return 2;
         }
     }
-    let (code, out, err) = run(&args, &input);
-    use std::io::Write;
+    let (code, out, err) = run_with_review(&args, &input, serve_review);
     let _ = std::io::stdout().write_all(out.as_bytes());
     let _ = std::io::stderr().write_all(err.as_bytes());
     code
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{run_with_review, Path};
+
+    #[test]
+    fn review_uses_interactive_dispatch_only_with_a_guide_and_without_json() {
+        let repo = tempfile::tempdir().unwrap();
+        std::fs::create_dir(repo.path().join(".tabula")).unwrap();
+        let root = repo.path().to_str().unwrap();
+        let args = |options: &[&str]| {
+            ["view", root]
+                .into_iter()
+                .chain(options.iter().copied())
+                .map(str::to_string)
+                .collect::<Vec<_>>()
+        };
+        let review = args(&["--review", "--open"]);
+        let served = |root: &Path, open: bool| {
+            assert_eq!(root, repo.path().canonicalize().unwrap());
+            assert!(open);
+            Ok(())
+        };
+        assert_eq!(run_with_review(&review, &[], served).0, 0);
+        assert!(!repo.path().join(".tabula/index.html").exists());
+        let with_json = args(&["--json", "--review"]);
+        let (code, out, err) = run_with_review(&with_json, &[], |_, _| panic!("started review"));
+        assert_eq!(code, 2);
+        assert!(out.is_empty());
+        assert!(err.contains("--review cannot be combined with --json"));
+    }
 }

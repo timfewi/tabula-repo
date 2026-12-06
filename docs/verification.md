@@ -96,6 +96,21 @@ The scaffolder's 27 focused Python/Just tests and template integrity passed.
 Its full Nix/formatter gate remains unavailable here because Nix, nixfmt, Biome
 and project-check are not installed.
 
+## Chalkboard and browser review
+
+Local Linux x86-64 checks passed formatting, Clippy with warnings denied and
+93 Rust tests. Loopback tests cover the read-only board, session-specific
+routes, request origin and size checks, successful review and stale snapshot
+refusal. Chromium opened the offline file directly at widths of 320, 390, 768
+and 1440 pixels. Search, the copied review command and local source navigation
+worked without document-wide overflow or HTTP requests. In interactive review,
+cancelling preserved the receipt, source changes after loading blocked a save,
+and confirmation renewed the baseline and acknowledged only the chosen section.
+Offline Cargo package verification passed. The allowlist accepted all 48 crate
+members, its four Node tests passed, and the same browser scenario passed with
+the binary built from the extracted crate. macOS and Windows browser launch
+were not exercised.
+
 ## Agent discovery hint
 
 Local Linux x86-64 verification passed formatting, Clippy with warnings denied,

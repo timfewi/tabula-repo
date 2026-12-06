@@ -1,7 +1,5 @@
-//! A local, derived HTML snapshot of the same evidence used by `check`.
-//!
-//! The page renders each registered card as an inscribed tablet and explains,
-//! in plain words, what every file in `.tabula` is for.
+//! Renders the project guide, freshness, and review evidence as a board.
+
 use crate::prose::{escape, Prose};
 use crate::storage::{safe_path, write_atomic, Result};
 use crate::*;
@@ -46,27 +44,39 @@ fn path_list<'a>(paths: impl Iterator<Item = &'a str>) -> String {
     }
 }
 
-fn marginalia(key: &str, section: &V, freshness: &str) -> String {
+fn marginalia(key: &str, section: &V, freshness: &str, can_review: bool) -> String {
     let review = s(&section["review"]);
     let sources: Vec<_> = items(&section["sources"]).map(s).collect();
     let noun = if sources.len() == 1 { "file" } else { "files" };
+    let id = escape(key);
+    let pick = if can_review && freshness != "removed" && review != "acknowledged" {
+        let heading = escape(s(&section["heading"]));
+        format!("<label class=\"pick\" hidden><input type=\"checkbox\" data-review-id=\"{id}\" aria-label=\"Mark as reviewed: {heading}\">Mark as reviewed</label><a class=\"review-jump\" href=\"#review\" hidden>Go to selection →</a>")
+    } else {
+        String::new()
+    };
     format!(
         "<aside class=\"marginalia\" aria-label=\"Evidence for this section\">\
-<div class=\"mark\"><span class=\"mark-label\">Files</span>{}<p>{}</p></div>\
-<div class=\"mark\"><span class=\"mark-label\">Review</span>{}<p>{}</p></div>\
-<details class=\"sources\"><summary>{} linked {noun}</summary>{}</details>\
-<p class=\"section-id\" title=\"Use with tabula update . --review\">ID <code>{}</code></p></aside>",
+<div class=\"marks\"><div class=\"mark\"><span class=\"mark-label\">Files</span>{}</div>\
+<div class=\"mark\"><span class=\"mark-label\">Review</span>{}</div></div>\
+<details class=\"sources\"><summary>{} linked {noun} · section details</summary>\
+<p class=\"small\">{} {}</p>{}<p class=\"section-id\">ID <code>{id}</code></p></details>{pick}</aside>",
         badge(freshness),
-        freshness_note(freshness),
         badge(review),
-        review_note(review),
         sources.len(),
+        freshness_note(freshness),
+        review_note(review),
         path_list(sources.iter().copied()),
-        escape(key),
     )
 }
 
-fn guide(report: &V, comparison: &V, has_receipt: bool) -> String {
+fn guide(
+    report: &V,
+    comparison: &V,
+    has_receipt: bool,
+    can_review: bool,
+    local_links: bool,
+) -> String {
     let mut out = String::new();
     for (id, card) in entries(&report["cards"]) {
         let path = s(&card["path"]);
@@ -76,14 +86,14 @@ fn guide(report: &V, comparison: &V, has_receipt: bool) -> String {
             .iter()
             .map(|(_, section)| s(&section["text"]))
             .collect();
-        let prose = Prose::new(&full, path);
+        let prose = Prose::new(&full, path, local_links);
         let role = if id == "entry" {
             "Front page".to_string()
         } else {
             format!("Topic card “{}”", escape(id))
         };
         out.push_str(&format!(
-            "<article class=\"tablet card\" data-card id=\"card-{}\"><p class=\"card-path\"><span>{role}</span> · <code>{}</code></p>",
+            "<article class=\"panel card\" data-card id=\"card-{}\"><p class=\"card-path\"><span>{role}</span> · <code>{}</code></p>",
             escape(id),
             escape(path),
         ));
@@ -95,7 +105,7 @@ fn guide(report: &V, comparison: &V, has_receipt: bool) -> String {
             } else {
                 "unrecorded"
             };
-            let notes = marginalia(key, section, freshness);
+            let notes = marginalia(key, section, freshness, can_review);
             let attributes = format!(
                 "data-section data-freshness=\"{}\" data-review=\"{}\"",
                 escape(freshness),
@@ -120,7 +130,7 @@ fn guide(report: &V, comparison: &V, has_receipt: bool) -> String {
             rendered += 1;
         }
         if rendered == 0 {
-            out.push_str("<p class=\"muted chiselled\">This card could not be read, so there is nothing to show. The problem is listed under “Problems found”.</p>");
+            out.push_str("<p class=\"passage muted\">This card could not be read. See <a href=\"#diagnostics\">Problems found</a>.</p>");
         }
         out.push_str("</article>");
     }
@@ -298,6 +308,16 @@ fn diagnostics(report: &V) -> String {
 /// Render current evidence without changing the stored baseline or review assertions.
 pub fn write(root: &Path) -> Result<V> {
     safe_path(root, OUTPUT)?;
+    let (html, result) = render(root, false);
+    write_atomic(root, OUTPUT, html.as_bytes())?;
+    Ok(result)
+}
+
+pub(crate) fn render_review(root: &Path) -> Result<String> {
+    Ok(render(root, true).0)
+}
+
+fn render(root: &Path, live: bool) -> (String, V) {
     let mut report = cards::inspect_repository(root, None);
     let stored = match receipts::load_receipt(root, true) {
         Ok(value) => value,
@@ -364,36 +384,92 @@ pub fn write(root: &Path) -> Result<V> {
         .as_u64()
         .map(|n| format!("Receipt v{n}"))
         .unwrap_or_else(|| "No valid receipt".into());
+    let can_review = state != "error" && (!has_receipt || stored["version"] == 3);
+    let snapshot = if live && can_review {
+        cards::snapshot_from_report(&report)
+            .map(|state| operations::review_snapshot(&state, &stored))
+            .expect("a valid report produces a snapshot")
+    } else {
+        String::new()
+    };
+    let review_note = if state == "error" {
+        "Fix the <a href=\"#diagnostics\">problems found</a> before confirming sections."
+    } else if !can_review {
+        "Update the receipt format first with <code>tabula update . --upgrade</code>."
+    } else if entries(&comparison["sections"]).all(|(_, section)| {
+        section["review"] == "acknowledged" || section["freshness"] == "removed"
+    }) {
+        "No sections are waiting for confirmation."
+    } else if live {
+        "Compare each section with its linked files in your editor. Select the sections you checked, then confirm here."
+    } else {
+        "Select the sections you checked to copy a command. It renews the whole baseline and confirms only those sections. To save in the browser, start <code>tabula view . --review --open</code>."
+    };
     let replacements = [
-        ("<!--TABULA:PROJECT-->", escape(&project)),
-        ("<!--TABULA:STATE-->", badge(state)),
-        ("<!--TABULA:STATE-MESSAGE-->", state_message.into()),
-        ("<!--TABULA:NEXT-STEP-->", next_step.into()),
-        ("<!--TABULA:GENERATED-->", generated.to_string()),
-        ("<!--TABULA:RECEIPT-->", receipt),
-        ("<!--TABULA:SECTION-COUNT-->", section_count.to_string()),
-        ("<!--TABULA:CURRENT-COUNT-->", current_count.to_string()),
+        ("CONNECT", if live { "'self'" } else { "'none'" }.into()),
         (
-            "<!--TABULA:SOURCE-COUNT-->",
-            len(&report["sources"]).to_string(),
+            "MODE",
+            if live {
+                "Local review"
+            } else {
+                "Offline snapshot"
+            }
+            .into(),
         ),
-        ("<!--TABULA:REVIEWED-COUNT-->", reviewed_count.to_string()),
-        ("<!--TABULA:TEST-COUNT-->", test_count.to_string()),
-        ("<!--TABULA:FILES-->", files(root, &report, &stored)),
+        ("SNAPSHOT", snapshot),
+        ("REVIEW-NOTE", review_note.into()),
         (
-            "<!--TABULA:GUIDE-->",
-            guide(&report, &comparison, has_receipt),
+            "ACTION",
+            if live {
+                "Confirm selected sections"
+            } else {
+                "Copy review command"
+            }
+            .into(),
         ),
-        ("<!--TABULA:TESTS-->", tests(&comparison)),
-        ("<!--TABULA:CHANGED-->", changed),
-        ("<!--TABULA:DIAGNOSTICS-->", diagnostics(&report)),
+        ("SCRIPT", include_str!("view.js").into()),
+        (
+            "LIVE-SCRIPT",
+            if live && can_review {
+                include_str!("view_review.js")
+            } else {
+                ""
+            }
+            .into(),
+        ),
+        ("PROJECT", escape(&project)),
+        ("STATE", badge(state)),
+        ("STATE-MESSAGE", state_message.into()),
+        ("NEXT-STEP", next_step.into()),
+        ("GENERATED", generated.to_string()),
+        ("RECEIPT", receipt),
+        ("SECTION-COUNT", section_count.to_string()),
+        ("CURRENT-COUNT", current_count.to_string()),
+        ("SOURCE-COUNT", len(&report["sources"]).to_string()),
+        ("REVIEWED-COUNT", reviewed_count.to_string()),
+        ("TEST-COUNT", test_count.to_string()),
+        ("FILES", files(root, &report, &stored)),
+        (
+            "GUIDE",
+            guide(&report, &comparison, has_receipt, can_review, !live),
+        ),
+        ("TESTS", tests(&comparison)),
+        ("CHANGED", changed),
+        ("DIAGNOSTICS", diagnostics(&report)),
     ];
-    let mut html = include_str!("view.html").to_string();
-    for (marker, value) in replacements {
-        html = html.replace(marker, &value);
+    let mut parts = include_str!("view.html").split("<!--TABULA:");
+    let mut html = parts.next().unwrap().to_string();
+    for part in parts {
+        let (marker, rest) = part.split_once("-->").expect("closed template marker");
+        let value = replacements
+            .iter()
+            .find(|(name, _)| *name == marker)
+            .expect("known template marker");
+        html.push_str(&value.1);
+        html.push_str(rest);
     }
-    write_atomic(root, OUTPUT, html.as_bytes())?;
-    Ok(
+    (
+        html,
         json!({"status":"rendered","path":OUTPUT,"state":state,"sections":section_count,"sources":len(&report["sources"])}),
     )
 }

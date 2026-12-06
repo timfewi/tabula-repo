@@ -2,322 +2,245 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src <!--TABULA:CONNECT-->; base-uri 'none'; form-action 'none'">
 <title><!--TABULA:PROJECT--> · Tabula</title>
 <style>
-:root{
---wall:#1c1813;--wall-2:#2b241c;--bronze:#c7a165;--bronze-dim:#a88a5a;
---stone-1:#efe8d8;--stone-2:#e3d8c0;--stone-3:#d6c8aa;
---ink:#33291d;--carved:#463725;--muted:#5f523f;--groove:rgba(84,62,34,.34);--shine:rgba(255,252,242,.7);
---rubric:#94351c;--patina:#2f6150;--slate:#5c5446;
---wax:#3a2c1f;--wax-ink:#f1e3c2;--wood:#6a4b2b;
---display:"Cinzel","Trajan Pro","Trajan","Optima","Candara","Palatino Linotype","Book Antiqua",Palatino,serif;
---serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;
---mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
---stone:radial-gradient(ellipse at 14% 12%,rgba(255,255,255,.5),transparent 42%),radial-gradient(ellipse at 88% 78%,rgba(120,92,52,.13),transparent 48%),radial-gradient(circle at 62% 30%,rgba(140,112,72,.07),transparent 22%),linear-gradient(112deg,transparent 46%,rgba(140,112,74,.09) 47%,transparent 49.5%),linear-gradient(74deg,transparent 70%,rgba(140,112,74,.07) 71%,transparent 72.5%),linear-gradient(165deg,var(--stone-1),var(--stone-2) 58%,var(--stone-3));
+:root {
+  color-scheme: dark;
+  --wall: #101413;
+  --board: #19201e;
+  --panel: #202926;
+  --line: #394641;
+  --rim: #65756d;
+  --chalk: #f0f3e9;
+  --muted: #b7c3bb;
+  --mint: #bcf2cf;
+  --amber: #ffc88d;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
-*{box-sizing:border-box}
-html{background:var(--wall)}
-body{margin:0;min-height:100vh;color:var(--stone-1);font:17px/1.7 var(--serif);background:radial-gradient(ellipse 90% 60% at 50% -10%,#3d3328,transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 7px),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px),var(--wall)}
-main{max-width:1180px;margin:0 auto;padding:56px 32px 40px}
-a{color:var(--rubric);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
-a:hover{text-decoration-style:solid}
-a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
-code{font:.84em/1.5 var(--mono);overflow-wrap:anywhere;background:rgba(84,62,34,.08);border:1px solid rgba(84,62,34,.17);border-radius:3px;padding:.05em .35em}
-[hidden]{display:none!important}
-
-/* Carved letters */
-.carved{color:var(--carved);text-shadow:0 1px 0 var(--shine),0 -1px 0 rgba(60,40,18,.28)}
-.numeral{font-family:var(--display);color:var(--rubric);margin-right:.55em;letter-spacing:.06em}
-.ornament{display:flex;align-items:center;gap:14px;margin:18px auto 22px;max-width:420px;color:var(--rubric)}
-.ornament::before,.ornament::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--groove));box-shadow:0 1px 0 var(--shine)}
-.ornament::after{background:linear-gradient(270deg,transparent,var(--groove))}
-.ornament span{width:9px;height:9px;transform:rotate(45deg);background:var(--rubric);box-shadow:1px 1px 0 var(--shine)}
-
-/* Tabula ansata header */
-.plaque-wrap{filter:drop-shadow(0 22px 28px rgba(0,0,0,.55)) drop-shadow(0 2px 0 #7d6c51);margin:0 64px 56px}
-.plaque{position:relative;background:var(--stone);border-radius:3px;padding:14px;color:var(--ink)}
-.plaque::before,.plaque::after{content:"";position:absolute;top:14%;bottom:14%;width:64px;background:radial-gradient(circle at 42% 50%,#4b3b27 0 4px,#8a7655 4.5px 6px,transparent 6.5px),linear-gradient(160deg,var(--stone-1),var(--stone-3))}
-.plaque::before{right:100%;clip-path:polygon(100% 22%,0 0,0 100%,100% 78%)}
-.plaque::after{left:100%;clip-path:polygon(0 22%,100% 0,100% 100%,0 78%);background:radial-gradient(circle at 58% 50%,#4b3b27 0 4px,#8a7655 4.5px 6px,transparent 6.5px),linear-gradient(200deg,var(--stone-1),var(--stone-3))}
-.inscription{border:2px solid var(--groove);box-shadow:0 1px 0 var(--shine),inset 0 1px 0 var(--shine);padding:38px 48px 34px;text-align:center}
-.kicker{margin:0;font:600 13px/1.4 var(--display);letter-spacing:.42em;text-transform:uppercase;color:var(--rubric)}
-h1{margin:14px 0 0;font:600 clamp(30px,5.4vw,60px)/1.08 var(--display);letter-spacing:.07em;text-transform:uppercase;overflow-wrap:anywhere}
-.lede{margin:0 auto;max-width:640px;font-size:19px;font-style:italic;color:var(--muted)}
-.verdict{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px auto 0;max-width:760px;padding:16px 22px;background:rgba(255,255,255,.28);border:1px solid var(--groove);border-radius:2px;text-align:left}
-.verdict p{margin:0;font-size:15px;line-height:1.6}
-.verdict .badge{transform:rotate(-2deg);font-size:13px;padding:8px 14px 7px;flex-shrink:0}
-
-/* Seals */
-.badge,.seal{display:inline-block;font:700 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;padding:6px 10px 5px;border:1.5px solid currentColor;border-radius:2px;color:var(--slate);background:rgba(92,84,70,.07);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),inset 0 0 0 3px currentColor}
-.good{color:var(--patina);background:rgba(47,97,80,.09)}
-.attention{color:var(--rubric);background:rgba(148,53,28,.09)}
-
-/* Stone tablets */
-.tablet{position:relative;background:var(--stone);color:var(--ink);border-radius:3px;padding:46px 54px 42px;margin:0 0 40px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(84,62,34,.22),0 20px 34px rgba(0,0,0,.5),0 2px 0 #7d6c51}
-.tablet::before{content:"";position:absolute;inset:13px;border:1px solid var(--groove);box-shadow:0 1px 0 var(--shine),inset 0 1px 0 var(--shine);border-radius:2px;pointer-events:none}
-.tablet::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at left 26px top 26px,#9b7a43 0 2.5px,#5a431f 3px 3.6px,transparent 4.2px),radial-gradient(circle at right 26px top 26px,#9b7a43 0 2.5px,#5a431f 3px 3.6px,transparent 4.2px),radial-gradient(circle at left 26px bottom 26px,#9b7a43 0 2.5px,#5a431f 3px 3.6px,transparent 4.2px),radial-gradient(circle at right 26px bottom 26px,#9b7a43 0 2.5px,#5a431f 3px 3.6px,transparent 4.2px)}
-.tablet>h2{margin:0;text-align:center;font:600 clamp(20px,2.6vw,27px)/1.25 var(--display);letter-spacing:.14em;text-transform:uppercase}
-.tablet>.ornament{margin-top:14px}
-.tablet>p,.tablet .intro p{max-width:760px;margin:0 auto 14px}
-.muted{color:var(--muted)}
-
-/* Intro */
-.intro{columns:2;column-gap:44px;max-width:none}
-.intro p{break-inside:avoid;margin:0 0 14px;max-width:none}
-.intro p:first-child::first-letter{float:left;font:600 58px/.82 var(--display);color:var(--rubric);margin:6px 10px 0 0;text-shadow:0 1px 0 var(--shine)}
-.census{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 0;border-top:2px solid var(--groove);box-shadow:inset 0 1px 0 var(--shine)}
-.census div{padding:20px 12px 4px;text-align:center}
-.census div+div{border-left:1px solid var(--groove)}
-.census strong{display:block;font:600 40px/1 var(--display);letter-spacing:.02em}
-.census .of{font-size:18px;color:var(--muted)}
-.census span{display:block;margin-top:9px;font:600 11px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-
-/* .tabula files */
-.files{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.file{padding:20px 22px 16px;background:rgba(255,255,255,.26);border:1px solid var(--groove);border-radius:2px;box-shadow:inset 0 1px 0 var(--shine),0 1px 0 var(--shine)}
-.file.absent{background:transparent;border-style:dashed;opacity:.78}
-.file-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.file-name{font-size:14px;font-weight:600;background:none;border:0;padding:0;color:var(--rubric)}
-.file-kind{font:600 10px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.file h3{margin:8px 0 6px;font:600 19px/1.3 var(--display);letter-spacing:.03em;color:var(--carved)}
-.file p{margin:0;font-size:15.5px;line-height:1.6}
-.file .file-meta{margin-top:12px;padding-top:9px;border-top:1px solid var(--groove);font:13px/1.5 var(--mono);color:var(--muted)}
-.file .file-meta code{font-size:12px}
-
-/* Wall band */
-.band{text-align:center;margin:62px 0 30px;color:var(--bronze)}
-.band h2{margin:0;font:600 clamp(22px,3vw,32px)/1.25 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);text-shadow:0 2px 0 #0d0b08,0 -1px 0 rgba(255,230,180,.18)}
-.band h2 .numeral{color:var(--bronze-dim)}
-.band p{max-width:720px;margin:12px auto 0;color:#d8cbb0;font-size:16.5px}
-.filters{display:flex;justify-content:center;align-items:end;gap:14px;flex-wrap:wrap;margin:26px auto 0}
-.field{display:flex;flex-direction:column;gap:6px;text-align:left}
-.field label{font:600 10px/1.3 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-dim)}
-input,select{font:15px var(--serif);min-height:42px;padding:8px 12px;color:var(--stone-1);background:linear-gradient(#2c251d,#231d16);border:1px solid #6b5636;border-radius:2px;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,230,180,.08)}
-input{width:min(340px,80vw)}
-input::placeholder{color:#8f7f63}
-.filter-count{margin:0 0 11px;font:13px var(--mono);color:var(--bronze-dim)}
-.no-results{text-align:center;color:#d8cbb0;margin:0 0 40px}
-
-/* Guide cards */
-.card-path{margin:0 0 6px;text-align:center;font:600 11px/1.5 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.card-path code{font:12px var(--mono);letter-spacing:0;text-transform:none}
-.passage{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:38px;padding:30px 0 28px;border-top:2px solid var(--groove);box-shadow:inset 0 1px 0 var(--shine)}
-.card .passage:first-of-type{border-top:0;box-shadow:none;padding-top:8px}
-.passage-text{min-width:0}
-.passage-text h2,.passage-text h3,.passage-text h4,.passage-text h5,.passage-text h6{font-family:var(--display);font-weight:600;color:var(--carved);text-shadow:0 1px 0 var(--shine),0 -1px 0 rgba(60,40,18,.25);letter-spacing:.05em;line-height:1.25;margin:0 0 14px}
-.passage-text h2{font-size:clamp(26px,3.4vw,36px);text-transform:uppercase;letter-spacing:.09em}
-.passage-text h3{font-size:23px}
-.passage-text h4{font-size:19px}
-.passage-text h5,.passage-text h6{font-size:16px;text-transform:uppercase;letter-spacing:.12em}
-.passage-text *+h3,.passage-text *+h4,.passage-text *+h5,.passage-text *+h6{margin-top:24px}
-.passage-text p{margin:0 0 14px}
-.passage-text ul,.passage-text ol{margin:0 0 16px;padding-left:1.4em}
-.passage-text li{margin:4px 0;padding-left:4px}
-.passage-text li::marker{color:var(--rubric);font-family:var(--display);font-weight:600}
-.passage-text hr{border:0;height:2px;margin:24px 0;background:var(--groove);box-shadow:0 1px 0 var(--shine)}
-.passage-text a.external::after{content:" ↗";font-size:.8em}
-.passage-text .link{border-bottom:1px dotted var(--muted)}
-.example{position:relative;margin:4px 0 18px;padding:20px 22px;overflow:auto;font:14px/1.65 var(--mono);color:var(--wax-ink);background:radial-gradient(ellipse at 30% 20%,rgba(255,220,160,.07),transparent 60%),linear-gradient(170deg,#43331f,var(--wax));border:7px solid var(--wood);border-radius:3px;box-shadow:inset 0 3px 8px rgba(0,0,0,.55),0 1px 0 var(--shine),0 0 0 1px #4a3420}
-.example code{font:inherit;background:none;border:0;padding:0;color:inherit;white-space:pre;overflow-wrap:normal}
-.example[data-lang]::before{content:attr(data-lang);position:absolute;top:4px;right:10px;font:600 10px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:#bfa77c}
-.removed .erased{text-decoration:line-through;text-decoration-thickness:2px;opacity:.65}
-.marginalia{align-self:start;padding:16px 16px 12px;font-size:14px;line-height:1.5;background:rgba(255,255,255,.24);border:1px solid var(--groove);border-left:3px double var(--groove);border-radius:2px}
-.mark{margin:0 0 14px}
-.mark-label{display:block;margin:0 0 6px;font:600 10px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.mark p{margin:7px 0 0;color:var(--muted)}
-.sources summary{cursor:pointer;font-size:14px;color:var(--carved)}
-.sources[open] summary{margin-bottom:8px}
-.paths{list-style:none;margin:0;padding:0}
-.paths li+li{margin-top:5px}
-.paths code{font-size:12px}
-.section-id{margin:12px 0 0;padding-top:9px;border-top:1px solid var(--groove);font:600 10px/1.6 var(--display);letter-spacing:.14em;color:var(--muted)}
-.section-id code{font-size:11px;letter-spacing:0}
-.chiselled{text-align:center;font-style:italic}
-
-/* Lower tablets */
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.pair .tablet{padding:40px 40px 36px}
-.tests{list-style:none;margin:0;padding:0}
-.tests li{padding:14px 0;border-top:1px solid var(--groove)}
-.tests li:first-child{border-top:0}
-.test-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
-.location{font:600 10px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.test-seals{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0 6px}
-.test-seals .mark-label{margin:0}
-.tests p{margin:0 0 6px;font-size:15px}
-.diagnostics{list-style:none;margin:0 auto;padding:0;max-width:860px}
-.diagnostics li{display:flex;gap:18px;padding:14px 0;border-top:1px solid var(--groove)}
-.diagnostics li:first-child{border-top:0}
-.diagnostic-kind{min-width:96px;padding-top:2px;font:600 11px/1.5 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--rubric)}
-.diagnostics p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:8px 0 0}
-.legend h3{margin:0 0 12px;font:600 15px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--carved);text-align:center}
-.legend dl{margin:0}
-.legend dt{margin:14px 0 6px}
-.legend dd{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
-
-footer{display:flex;justify-content:space-between;gap:32px;margin:24px 0 0;padding:22px 4px 0;border-top:1px solid #4e4232;color:#b9a988;font-size:14px;line-height:1.6}
-footer p{margin:0;max-width:560px}
-footer code{color:var(--bronze);background:rgba(199,161,101,.08);border-color:rgba(199,161,101,.25)}
-.timestamp{display:block;margin-top:8px;font:12.5px var(--mono);color:var(--bronze-dim)}
-
-@media(max-width:860px){
-body{font-size:16px}
-main{padding:30px 16px 28px}
-.plaque-wrap{margin:0 26px 40px}
-.plaque::before,.plaque::after{width:26px}
-.plaque{padding:8px}
-.inscription{padding:26px 16px 22px}
-.kicker{letter-spacing:.24em;font-size:11px}
-.verdict{flex-direction:column;align-items:center;text-align:center;padding:14px}
-.tablet,.pair .tablet{padding:34px 22px 30px}
-.tablet::before{inset:8px}
-.tablet::after{display:none}
-.intro{columns:1}
-.census{grid-template-columns:repeat(2,1fr)}
-.census div:nth-child(3){border-left:0}
-.census div:nth-child(n+3){border-top:1px solid var(--groove)}
-.census strong{font-size:32px}
-.files,.pair,.legend{grid-template-columns:1fr}
-.passage{grid-template-columns:1fr;gap:16px}
-.diagnostics li{flex-direction:column;gap:4px}
-footer{flex-direction:column;gap:16px}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--wall); }
+body {
+  margin: 0; color: var(--chalk); font: 1rem/1.6 system-ui, sans-serif;
+  background: radial-gradient(ellipse at 38% 0, #26322c, transparent 38rem), var(--wall);
 }
-@media print{
-html,body{background:#fff}
-main{padding:0}
-.plaque-wrap{filter:none;margin:0 0 20px}
-.plaque::before,.plaque::after,.tablet::after,.filters{display:none!important}
-.tablet{box-shadow:none;border:1px solid #bbb;break-inside:avoid-page}
-.band,.band h2,.band p,footer{color:#333;text-shadow:none}
-.example{color:#222;background:#f4f1ea;border:1px solid #bbb;box-shadow:none}
+a { color: var(--mint); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.15; overflow-wrap: anywhere; }
+p, li { overflow-wrap: anywhere; }
+code { color: var(--mint); font: .85em var(--mono); overflow-wrap: anywhere; }
+button, input, select, textarea { font: inherit; }
+button, summary, select { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+button, .jump {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 2.75rem; border: 1px solid var(--rim); border-radius: .55rem; padding: .55rem .9rem;
+  color: var(--chalk); background: var(--panel); font-weight: 650; text-decoration: none;
+}
+button:hover:not(:disabled), .jump:hover { border-color: var(--mint); }
+.primary { color: #17241b; background: var(--mint); border-color: var(--mint); }
+.primary:hover:not(:disabled), .primary.jump:hover { background: #d7ffe4; }
+.wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+.skip { position: fixed; top: .5rem; left: .5rem; transform: translateY(-160%); z-index: 3; }
+.skip:focus { transform: none; }
+.mast { border-bottom: 1px solid var(--line); background: var(--wall); }
+.mast .wrap, .heading, .card-path, .file-head, .test-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap;
+}
+.mast .wrap { min-height: 4rem; padding-block: .4rem; }
+.brand { display: flex; align-items: center; gap: .65rem; font-weight: 800; letter-spacing: -.025em; }
+.brand-mark {
+  display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--rim);
+  border-radius: .4rem; color: var(--mint); font: italic 800 1.1rem Georgia, serif;
+}
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; }
+nav a { color: var(--muted); font-size: .88rem; padding-block: .35rem; }
+.hero {
+  margin-block: 1.8rem 2rem; padding: clamp(1.25rem, 4vw, 3.2rem);
+  border: 1px solid var(--rim); border-bottom: 4px solid var(--rim); border-radius: .9rem;
+  background: radial-gradient(ellipse at 8% 0, #2d3b33, transparent 72%),
+    repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 2rem), var(--board);
+  box-shadow: inset 0 0 2.25rem #0005, 0 1rem 2.5rem #0003;
+}
+.eyebrow, .mark-label, .file-kind, .location, .diagnostic-kind {
+  color: var(--muted); font: 700 .73rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .095em;
+}
+.eyebrow { color: var(--mint); margin: 0 0 .65rem; }
+h1 { margin: 0; font-size: clamp(2.35rem, 7vw, 5.2rem); letter-spacing: -.065em; }
+.hero-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: .95rem 0 0; }
+.hero-summary p { margin: 0; }
+.hero-note { color: var(--muted); max-width: 62ch; margin: .65rem 0 1.35rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.census {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem;
+  margin: clamp(1.3rem, 3vw, 2.25rem) 0 0;
+}
+.census div { display: flex; flex-direction: column-reverse; gap: .25rem; padding: .7rem .85rem; background: #111815b8; border: 1px solid var(--line); border-radius: .55rem; }
+.census dt { color: var(--muted); font-size: .84rem; }
+.census dd { margin: 0; color: var(--chalk); font: 700 clamp(1.25rem, 3vw, 1.85rem)/1.2 var(--mono); }
+.badge { display: inline-flex; align-items: center; gap: .42rem; padding: .2rem .55rem; background: #ffffff0a; color: var(--muted); border: 1px solid currentColor; border-radius: 2rem; font: 650 .77rem/1.4 var(--mono); }
+.badge::before { content: ''; width: .38rem; height: .38rem; border-radius: 50%; background: currentColor; }
+.good { color: var(--mint); background: #bcf2cf0a; }
+.attention { color: var(--amber); background: #ffc88d0a; }
+.muted { color: var(--muted); }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14.5rem, 17.5rem); gap: 1rem; align-items: start; }
+.panel { background: var(--board); border: 1px solid var(--line); border-radius: .75rem; padding: clamp(1rem, 2.6vw, 1.5rem); min-width: 0; }
+.heading h2, .panel h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.025em; }
+.heading { align-items: end; margin-bottom: .85rem; }
+.heading p, .review-panel p { margin: .2rem 0 0; }
+.heading .eyebrow, .review-panel .eyebrow { margin-bottom: .35rem; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9.5rem, auto); align-items: end; gap: .55rem; padding: .8rem; margin-bottom: .85rem; }
+.field { display: grid; gap: .3rem; min-width: 0; }
+.field label { color: var(--muted); font-size: .83rem; font-weight: 650; }
+input[type="search"], select, textarea { width: 100%; min-height: 2.75rem; border: 1px solid var(--rim); border-radius: .45rem; background: var(--wall); color: var(--chalk); padding: .45rem .65rem; }
+input::placeholder { color: var(--muted); }
+.filter-count { font: .8rem var(--mono); color: var(--muted); }
+.no-results { padding: 1.2rem; border: 1px dashed var(--rim); border-radius: .65rem; }
+.card { margin-bottom: .85rem; padding: 0; }
+.card-path { margin: 0; padding: .7rem clamp(1rem, 2vw, 1.25rem); color: var(--muted); border-bottom: 1px solid var(--line); font: .81rem/1.55 var(--mono); }
+.card-path span { color: var(--mint); }
+.passage { position: relative; padding: clamp(1rem, 2.6vw, 1.5rem); }
+.passage + .passage { border-top: 1px solid var(--line); }
+.passage[data-freshness="stale"], .passage[data-freshness="removed"] { box-shadow: inset .2rem 0 var(--amber); }
+.passage:has(input:checked) { background: #bcf2cf0b; box-shadow: inset .22rem 0 var(--mint); }
+.passage-text h2, .passage-text h3 { margin: 0 0 .6rem; font-size: clamp(1.3rem, 2.4vw, 1.85rem); letter-spacing: -.025em; }
+.passage-text h4, .passage-text h5, .passage-text h6 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.passage-text p, .passage-text ul, .passage-text ol { margin: 0 0 .75rem; max-width: 70ch; }
+.passage-text ul, .passage-text ol { padding-left: 1.4rem; }
+.passage-text li::marker { color: var(--mint); }
+.passage-text hr { border: 0; border-top: 1px dashed var(--rim); }
+.passage-text .external::after { content: ' ↗'; }
+.passage-text .link { border-bottom: 1px dotted var(--muted); }
+.example { margin: .7rem 0; padding: .85rem 1rem; overflow: auto; border: 1px solid var(--line); border-radius: .5rem; background: var(--wall); }
+.example code { white-space: pre; }
+.example[data-lang]::before { display: block; content: attr(data-lang); color: var(--muted); font: .72rem var(--mono); }
+.marginalia { margin-top: 1rem; border-top: 1px dashed var(--line); padding-top: .75rem; }
+.marks { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; }
+.mark { display: inline-flex; align-items: center; gap: .45rem; }
+.sources { margin-top: .5rem; }
+.sources summary { color: var(--muted); font-size: .86rem; }
+.sources[open] summary { margin-bottom: .35rem; }
+.paths { list-style: none; padding: 0; margin: .4rem 0; }
+.paths li { margin-bottom: .25rem; }
+.section-id, .small { font-size: .87rem; color: var(--muted); }
+.erased { text-decoration: line-through; }
+.pick { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; margin-top: .55rem; font-size: .89rem; font-weight: 650; cursor: pointer; }
+.review-jump { margin-left: .65rem; font-size: .86rem; }
+.pick input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--mint); }
+.review-panel { position: sticky; top: 1rem; border-top: .2rem solid var(--mint); }
+.review-panel .small { margin-block: .6rem; }
+.review-panel button { width: 100%; }
+.review-panel textarea { min-height: 5rem; margin-block: .55rem; font: .82rem/1.5 var(--mono); resize: vertical; }
+.selection { padding: .65rem 0; margin: .35rem 0 .65rem; border-block: 1px dashed var(--line); color: var(--mint); font-weight: 650; }
+#review-result { color: var(--mint); font-weight: 650; }
+#review-result[data-error], #dialog-error { color: var(--amber); }
+dialog { width: min(30rem, calc(100% - 1.75rem)); color: var(--chalk); background: var(--board); border: 1px solid var(--rim); border-radius: .75rem; padding: 1.4rem; }
+dialog::backdrop { background: #090b0ade; }
+dialog h2 { margin: 0 0 .6rem; }
+.evidence { margin-block: 1.5rem; }
+.pair, .files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.evidence .panel > p { margin: .65rem 0 0; }
+.evidence .panel + .panel:not(.pair .panel) { margin-top: .85rem; }
+.files, .tests, .diagnostics { list-style: none; padding: 0; margin: .8rem 0 0; }
+.file { padding: .9rem; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
+.file.absent { border-style: dashed; background: transparent; }
+.file h3 { margin: .45rem 0; font-size: 1.02rem; }
+.file p, .tests p, .diagnostics p { margin: .25rem 0; color: var(--muted); font-size: .9rem; }
+.file .file-meta { margin-top: .6rem; padding-top: .5rem; border-top: 1px solid var(--line); font-size: .82rem; }
+.tests > li, .diagnostics > li { padding: .7rem 0; border-top: 1px solid var(--line); }
+.test-seals { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .45rem 0; }
+.diagnostic-kind { color: var(--amber); }
+footer { display: flex; justify-content: space-between; gap: .8rem 1.5rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 1rem 0 1.75rem; color: var(--muted); font-size: .84rem; }
+footer p { margin: 0; }
+@media (max-width: 49rem) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .review-panel { position: static; }
+}
+@media (max-width: 35rem) {
+  .wrap { width: calc(100% - 1.5rem); }
+  .hero { margin-block: 1rem 1.45rem; }
+  .census { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair, .files { grid-template-columns: 1fr; }
+}
+@media (max-width: 25rem) { .filters { grid-template-columns: 1fr; } }
+@media print {
+  :root { color-scheme: light; --wall: #fff; --board: #fff; --panel: #fff; --line: #bbb; --rim: #888; --chalk: #111; --muted: #333; --mint: #15422d; --amber: #82400a; }
+  body, .hero, .census div { background: white; box-shadow: none; }
+  nav, .actions, .filters, .review-panel, .pick, dialog { display: none !important; }
+  .workspace { display: block; }
+  .passage { break-inside: avoid; }
 }
 </style>
 </head>
-<body>
-<main>
-<header class="plaque-wrap"><div class="plaque"><div class="inscription">
-<p class="kicker">Tabula · Repository guide</p>
-<h1 id="project-name" class="carved"><!--TABULA:PROJECT--></h1>
-<div class="ornament" aria-hidden="true"><span></span></div>
-<p class="lede"><!--TABULA:STATE-MESSAGE--></p>
-<div class="verdict"><!--TABULA:STATE--><p><strong>What to do next:</strong> <!--TABULA:NEXT-STEP--></p></div>
-</div></div></header>
-
-<section class="tablet" aria-labelledby="intro-heading">
-<h2 id="intro-heading" class="carved"><span class="numeral">I</span>What is this page?</h2>
-<div class="ornament" aria-hidden="true"><span></span></div>
-<div class="intro">
-<p>This repository keeps a small guide in its <code>.tabula</code> folder. People write it by hand to explain what the project does and how its parts fit together, and they link every explanation to the files it talks about.</p>
-<p>Tabula, the tool that made this page, remembers a fingerprint of each linked file. When a file changes, so does its fingerprint, and Tabula marks the explanations that point at it as <em>stale</em>: a sign that someone should read them again.</p>
-<p>A matching fingerprint only means “nothing changed”. It does not prove that an explanation is right or that tests pass. That is why a person can separately <em>confirm</em> a section, and why test results are kept apart.</p>
-<p>Tabula never runs the project’s code, never goes online and never rewrites the guide. This page is a snapshot of one moment; links open the files on this computer.</p>
+<body data-snapshot="<!--TABULA:SNAPSHOT-->">
+<a href="#guide" class="skip jump">Skip to the guide</a>
+<header class="mast"><div class="wrap">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">T</span>Tabula</div>
+  <nav aria-label="Board navigation"><a href="#guide">Guide</a><a href="#review">Review</a><a href="#evidence">Evidence</a></nav>
+</div></header>
+<main class="wrap">
+<header class="hero">
+  <p class="eyebrow">Repository / <!--TABULA:MODE--></p>
+  <h1><!--TABULA:PROJECT--></h1>
+  <div class="hero-summary"><!--TABULA:STATE--><p><!--TABULA:STATE-MESSAGE--></p></div>
+  <p class="hero-note"><!--TABULA:NEXT-STEP--></p>
+  <div class="actions"><a class="jump primary" href="#guide">Read the guide <span aria-hidden="true">↓</span></a><a class="jump" href="#review">Review sections</a></div>
+  <dl class="census" aria-label="Guide summary">
+    <div><dt>Sections unchanged</dt><dd><!--TABULA:CURRENT-COUNT--> / <!--TABULA:SECTION-COUNT--></dd></div>
+    <div><dt>Linked files</dt><dd><!--TABULA:SOURCE-COUNT--></dd></div>
+    <div><dt>Sections confirmed</dt><dd><!--TABULA:REVIEWED-COUNT--> / <!--TABULA:SECTION-COUNT--></dd></div>
+    <div><dt>Recorded test results</dt><dd><!--TABULA:TEST-COUNT--></dd></div>
+  </dl>
+</header>
+<div class="workspace">
+<section id="guide" aria-labelledby="guide-heading">
+  <header class="heading"><div><p class="eyebrow">01 / Read</p><h2 id="guide-heading">Project guide</h2></div><p class="filter-count" id="filter-count" role="status"></p></header>
+  <div class="filters panel" id="filters" role="search" aria-label="Filter guide sections" hidden>
+    <div class="field"><label for="search">Search the guide</label><input id="search" type="search" placeholder="Heading, text, file path…" autocomplete="off"></div>
+    <div class="field"><label for="freshness">Show</label><select id="freshness"><option value="all">All sections</option><option value="unreviewed">Not confirmed</option><option value="stale">Changed</option><option value="current">Unchanged</option><option value="removed">Removed</option><option value="unrecorded">No baseline</option></select></div>
+  </div>
+  <!--TABULA:GUIDE-->
+  <p id="no-results" class="no-results muted" hidden>No matching sections. Try a different search or filter.</p>
+</section>
+<aside id="review" class="panel review-panel" aria-labelledby="review-heading">
+  <p class="eyebrow">02 / Confirm</p><h2 id="review-heading" tabindex="-1">Section review</h2>
+  <p class="small"><!--TABULA:REVIEW-NOTE--></p>
+  <noscript><p class="small">Use <code>tabula update . --review ID</code> with the section IDs listed in the guide.</p></noscript>
+  <div id="review-controls" hidden>
+    <div class="selection" id="selection" role="status">0 sections selected</div>
+    <div id="offline-controls" hidden>
+      <label class="small" for="review-command">Run in the repository</label>
+      <textarea id="review-command" readonly spellcheck="false" placeholder="Select sections to build a command"></textarea>
+    </div>
+    <button class="primary" type="button" id="review-action" disabled><!--TABULA:ACTION--></button>
+  </div>
+  <p id="review-result" class="small" role="status"></p>
+</aside>
 </div>
-<div class="census" aria-label="The guide at a glance">
-<div><strong class="carved"><!--TABULA:CURRENT-COUNT--><span class="of"> / <!--TABULA:SECTION-COUNT--></span></strong><span>Sections unchanged</span></div>
-<div><strong class="carved"><!--TABULA:SOURCE-COUNT--></strong><span>Linked files</span></div>
-<div><strong class="carved"><!--TABULA:REVIEWED-COUNT--><span class="of"> / <!--TABULA:SECTION-COUNT--></span></strong><span>Confirmed by a person</span></div>
-<div><strong class="carved"><!--TABULA:TEST-COUNT--></strong><span>Test results noted</span></div>
-</div>
+<dialog id="review-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+  <h2 id="dialog-title">Confirm your review</h2>
+  <p id="dialog-description">Tabula will record a new baseline for the <strong>whole guide and all linked files</strong>. Only the selected sections will be newly marked as reviewed. It will not run tests.</p>
+  <p id="dialog-count"></p><p id="dialog-error" role="alert" hidden></p>
+  <div class="actions"><button type="button" id="cancel-review" autofocus>Cancel</button><button type="button" id="save-review" class="primary">Confirm and update</button></div>
+</dialog>
+<section id="evidence" class="evidence" aria-labelledby="evidence-heading">
+  <header class="heading"><div><p class="eyebrow">03 / Inspect</p><h2 id="evidence-heading">Evidence</h2></div><p class="small">File freshness, human review and test results are separate.</p></header>
+  <div class="pair">
+    <section class="panel"><h2>What changed</h2><!--TABULA:CHANGED--></section>
+    <section class="panel"><h2>Test results</h2><!--TABULA:TESTS--></section>
+  </div>
+  <section class="panel" id="diagnostics"><h2>Problems found</h2><!--TABULA:DIAGNOSTICS--></section>
+  <section class="panel"><h2>What lives in <code>.tabula</code></h2><ol class="files"><!--TABULA:FILES--></ol></section>
 </section>
-
-<section class="tablet" aria-labelledby="files-heading">
-<h2 id="files-heading" class="carved"><span class="numeral">II</span>What lives in .tabula</h2>
-<div class="ornament" aria-hidden="true"><span></span></div>
-<p class="muted">Every file in the folder has one job. The hand-written ones belong in Git; the generated ones are rebuilt by Tabula and stay on your machine.</p>
-<ol class="files"><!--TABULA:FILES--></ol>
-</section>
-
-<section aria-labelledby="guide-heading">
-<div class="band">
-<h2 id="guide-heading"><span class="numeral">III</span>The guide, as written</h2>
-<p>Here is the guide itself. Beside each part, a note says whether the files it talks about changed since the last update, whether a person has confirmed it, and which files it links to.</p>
-<div class="filters" id="filters" role="search" aria-label="Filter guide sections" hidden>
-<div class="field"><label for="search">Find a word or file</label><input id="search" type="search" placeholder="Heading, text, file path…" autocomplete="off"></div>
-<div class="field"><label for="freshness">Show sections</label><select id="freshness"><option value="all">All sections</option><option value="current">Unchanged</option><option value="stale">Stale</option><option value="removed">Removed</option><option value="unrecorded">Not yet recorded</option></select></div>
-<p class="filter-count" id="filter-count" aria-live="polite"></p>
-</div>
-</div>
-<!--TABULA:GUIDE-->
-<p id="no-results" class="no-results" hidden>No section matches. Clear the search or choose other sections.</p>
-</section>
-
-<div class="pair">
-<section class="tablet" aria-labelledby="changed-heading">
-<h2 id="changed-heading" class="carved"><span class="numeral">IV</span>What changed</h2>
-<div class="ornament" aria-hidden="true"><span></span></div>
-<!--TABULA:CHANGED-->
-</section>
-<section class="tablet" aria-labelledby="tests-heading">
-<h2 id="tests-heading" class="carved"><span class="numeral">V</span>Test results</h2>
-<div class="ornament" aria-hidden="true"><span></span></div>
-<p class="muted">Someone ran these tests and told Tabula the result. Tabula keeps the note but cannot prove the run happened.</p>
-<!--TABULA:TESTS-->
-</section>
-</div>
-
-<section class="tablet" aria-labelledby="diagnostics-heading">
-<h2 id="diagnostics-heading" class="carved"><span class="numeral">VI</span>Problems found</h2>
-<div class="ornament" aria-hidden="true"><span></span></div>
-<!--TABULA:DIAGNOSTICS-->
-</section>
-
-<section class="tablet" aria-labelledby="legend-heading">
-<h2 id="legend-heading" class="carved"><span class="numeral">VII</span>How to read the seals</h2>
-<div class="ornament" aria-hidden="true"><span></span></div>
-<div class="legend">
-<div><h3>Files</h3><dl>
-<dt><span class="seal good">current</span></dt><dd>The section and the files it links to are exactly as recorded.</dd>
-<dt><span class="seal attention">stale</span></dt><dd>Something changed since the last <code>tabula update</code>. Re-read the section.</dd>
-<dt><span class="seal attention">removed</span></dt><dd>The section is in the receipt but gone from the guide.</dd>
-<dt><span class="seal">unrecorded</span></dt><dd>No receipt yet, so nothing to compare.</dd>
-</dl></div>
-<div><h3>Review</h3><dl>
-<dt><span class="seal good">acknowledged</span></dt><dd>A person checked the text against the code and said “this is right”.</dd>
-<dt><span class="seal">unreviewed</span></dt><dd>Nobody has confirmed it yet. That is normal for new sections.</dd>
-<dt><span class="seal attention">invalidated</span></dt><dd>It was confirmed, then the text or its files changed.</dd>
-</dl></div>
-<div><h3>Tests</h3><dl>
-<dt><span class="seal good">pass</span> <span class="seal attention">fail</span></dt><dd>The outcome someone reported for a test they ran.</dd>
-<dt><span class="seal good">current</span></dt><dd>The tested files are unchanged since the result was noted.</dd>
-<dt><span class="seal attention">stale</span></dt><dd>The tested files changed afterwards, so the result may no longer apply.</dd>
-</dl></div>
-</div>
-</section>
-
-<footer><p>Unchanged fingerprints do not prove that an explanation is correct or that tests passed. Confirmations and test notes are kept separate from them.<span class="timestamp"><!--TABULA:RECEIPT--> · <span id="generated" data-epoch="<!--TABULA:GENERATED-->">Generated at Unix time <!--TABULA:GENERATED--> (UTC)</span></span></p><p class="refresh">This page does not update itself. Rebuild it with <code>tabula view .</code>, or rebuild and open it with <code>just tabula-view</code> or <code>tabula view . --open</code>.</p></footer>
+<footer><p>Unchanged files do not prove the guide is correct or tests passed.</p><p><!--TABULA:RECEIPT--> · <time id="generated" data-epoch="<!--TABULA:GENERATED-->">Generated at <!--TABULA:GENERATED--> (Unix time)</time></p></footer>
 </main>
 <script>
-"use strict";
-const generated = document.getElementById("generated");
-const date = new Date(Number(generated.dataset.epoch) * 1000);
-if (!Number.isNaN(date.getTime())) generated.textContent = "Generated " + date.toLocaleString();
-const passages = Array.from(document.querySelectorAll("[data-section]"));
-const cards = Array.from(document.querySelectorAll("[data-card]"));
-const search = document.getElementById("search");
-const freshness = document.getElementById("freshness");
-const count = document.getElementById("filter-count");
-function filter() {
-  const query = search.value.trim().toLocaleLowerCase();
-  let visible = 0;
-  for (const passage of passages) {
-    passage.hidden = !(passage.textContent.toLocaleLowerCase().includes(query) && (freshness.value === "all" || passage.dataset.freshness === freshness.value));
-    if (!passage.hidden) visible++;
-  }
-  for (const card of cards) {
-    const own = card.querySelectorAll("[data-section]");
-    card.hidden = own.length > 0 && Array.from(own).every((passage) => passage.hidden);
-  }
-  count.textContent = visible + " of " + passages.length + " sections";
-  document.getElementById("no-results").hidden = visible > 0 || passages.length === 0;
-}
-search.addEventListener("input", filter);
-freshness.addEventListener("change", filter);
-document.getElementById("filters").hidden = false;
-filter();
+<!--TABULA:SCRIPT-->
+<!--TABULA:LIVE-SCRIPT-->
 </script>
 </body>
 </html>
