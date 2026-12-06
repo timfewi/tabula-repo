@@ -53,7 +53,7 @@ source contents or parser exceptions. `check` and `doctor` use exit 2 for invali
 input; `check` uses 1 for stale bytes and 0 for current bytes. Unreviewed sections
 do not change the byte-freshness exit code.
 
-## Offline HTML overview
+## HTML board and local review
 
 ```sh
 tabula view /path/to/repo
@@ -62,7 +62,7 @@ tabula view /path/to/repo --open
 just tabula-view
 ```
 
-`view` writes `.tabula/index.html` as a self-contained, offline page. It explains
+Without `--review`, `view` writes `.tabula/index.html` as a self-contained, offline board. It explains
 in plain words what each file in `.tabula` does, renders every registered card
 with section notes on cited source paths, byte freshness and review assertions,
 and lists changed paths, test evidence and diagnostics. The view uses the same
@@ -72,7 +72,23 @@ Card Markdown is rendered with the bounded dialect below; raw HTML is escaped
 rather than interpreted. Local links are rebased onto the page, http, https and
 mailto links stay absolute, and other schemes and same-document anchors render
 as plain text. Links are followed only when clicked. Search and status filters
-work locally; the initial page is also complete without JavaScript.
+work locally; the guide and evidence are readable without JavaScript. The
+review selector on the offline board only builds a CLI command.
+
+Start interactive review with `tabula view /path/to/repo --review --open`.
+Without `--open`, open the printed URL yourself. The foreground session ends
+on Ctrl+C and does not support `--json`. It binds only to `127.0.0.1` with a
+random session URL; do not share that URL. It serves the board, not the
+checkout, so linked paths are shown for opening in an editor rather than
+served as HTTP files. Opening or reading the board does not update the receipt.
+
+After comparing the explanations with their linked files, mark the sections
+as reviewed and confirm the selection. The button uses the same update logic
+as `tabula update . --review ID …`: it refreshes the entire baseline and
+records review only for the selected IDs, preserving still-valid previous
+reviews. If the guide, cited files or receipt changed since the board was
+rendered, reload it and review the current text before retrying. Byte freshness
+does not certify correctness or a passing test.
 
 The file can be opened directly with `file://`; no server, build step, external
 font or network request is needed. The generation time identifies a snapshot,
@@ -83,7 +99,7 @@ stale bytes or diagnostics. Use `check` for freshness exit codes. `--json`
 reports `status: rendered`, the relative `path` and the displayed `state`.
 Unsafe or unwritable output paths fail with exit 2.
 
-Only `--open` requests the fixed operating-system browser launcher (xdg-open on
+In offline mode, only `--open` requests the fixed operating-system browser launcher (xdg-open on
 Linux, open on macOS, rundll32 on Windows), with the generated path passed as an
 argument without a shell. A missing or failing launcher leaves the generated
 HTML available and reports `browser: unavailable` with a manual-opening hint.

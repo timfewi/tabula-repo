@@ -334,7 +334,10 @@ pub fn inspect_repository(root: &Path, entry: Option<&[u8]>) -> V {
     report
 }
 pub fn snapshot(root: &Path, entry: Option<&[u8]>) -> Result<V> {
-    let report = inspect_repository(root, entry);
+    snapshot_from_report(&inspect_repository(root, entry))
+}
+
+pub(crate) fn snapshot_from_report(report: &V) -> Result<V> {
     if let Some(d) = items(&report["diagnostics"]).next() {
         if d["kind"] == "missing" {
             return Err(Error::from(std::io::Error::from(

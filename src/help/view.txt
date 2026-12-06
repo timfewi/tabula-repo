@@ -1,11 +1,12 @@
-usage: tabula view [-h] [--json] [--open] [root]
+usage: tabula view [-h] [--json | --review] [--open] [root]
 
-Generate an offline HTML page that explains the current guide state without updating its receipt.
+Generate an offline HTML page without updating its receipt, or start a local interactive review.
 
 positional arguments:
   root
 
 options:
   -h, --help  show this help message and exit
-  --json
-  --open      ask the system browser to open .tabula/index.html
+  --json      print the offline view result as JSON
+  --open      ask the system browser to open the offline page or review URL
+  --review    serve an interactive review on loopback until Ctrl+C (no --json)

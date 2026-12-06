@@ -66,11 +66,20 @@ tabula view . --open
 just tabula-view
 ```
 
-The page presents the guide as a set of stone tablets: card Markdown is rendered,
-each `.tabula` file is explained in plain words, and every section carries notes
-on cited files, byte freshness, review assertions and test evidence. It needs no server, network or
-external assets. It is a snapshot: rerun `view` after source changes to see their
-effect. Viewing preserves the receipt and never acknowledges a review.
+The chalkboard puts the guide first, with search, status filters and separate
+notes for file changes, human reviews and test results. The offline snapshot
+never updates the receipt. Select checked sections to copy their review command.
+
+To confirm sections directly in your browser, start a local review session:
+
+```sh
+tabula view . --review --open
+```
+
+Compare the selected sections with their sources, then choose **Confirm and
+update**. This does what `tabula update . --review ID …` does: it refreshes the
+baseline for the whole checkout, but newly confirms only the selected sections.
+The session runs only on your computer. Stop it with Ctrl+C.
 
 **Fresh hashes do not prove that an explanation is correct or that tests passed.**
 Review the prose and run tests separately.
@@ -104,7 +113,7 @@ affected sections have been reviewed. Each clone maintains its own receipt.
 | `tabula context . --files src/greet.js --max-bytes 4000` | Select complete relevant sections within a UTF-8 byte budget. |
 | `tabula test-snapshot . --files src/greet.js --json` | Describe source hashes for a separately run test. |
 | `tabula import-test . --json < result.json` | Record caller-supplied test metadata. |
-| `tabula view . --open` | Refresh the offline HTML page and request opening it in your browser. |
+| `tabula view . --open` | Refresh the offline HTML page and ask to open it. Add `--review` to confirm sections in a local browser session. |
 
 Add `--json` for scripts. `check` exits 0 for current bytes, 1 for stale bytes and
 2 for invalid input. Review acknowledgements and test assertions remain separate

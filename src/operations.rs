@@ -86,6 +86,33 @@ pub fn initialize(root: &Path, purpose: &str) -> Result<V> {
     )
 }
 pub fn update(root: &Path, upgrade: bool, acknowledge: &[String]) -> Result<V> {
+    update_with_snapshot(root, upgrade, acknowledge, None)
+}
+
+pub(crate) fn review_snapshot(state: &V, receipt: &V) -> String {
+    digest(&serde_json::to_vec(&(state, receipt)).expect("evidence is serializable"))
+}
+
+pub(crate) fn review_update(root: &Path, snapshot: &str, ids: &[String]) -> Result<V> {
+    if ids.is_empty() {
+        return Err(Error::new("Select at least one section to confirm."));
+    }
+    update_with_snapshot(root, false, ids, Some(snapshot))
+}
+
+fn require_review_snapshot(expected: Option<&str>, state: &V, receipt: &V) -> Result<()> {
+    if expected.is_some_and(|expected| expected != review_snapshot(state, receipt)) {
+        return Err(Error::new("The guide, linked files, or receipt changed. Reload the board and review the current text before retrying.").kind("conflict"));
+    }
+    Ok(())
+}
+
+fn update_with_snapshot(
+    root: &Path,
+    upgrade: bool,
+    acknowledge: &[String],
+    expected: Option<&str>,
+) -> Result<V> {
     let previous = load_receipt(root, true)?;
     if !previous.is_null() && previous["version"] != 3 && !upgrade {
         return Err(Error::new(
@@ -93,6 +120,7 @@ pub fn update(root: &Path, upgrade: bool, acknowledge: &[String]) -> Result<V> {
         ));
     }
     let initial = cards::snapshot(root, None)?;
+    require_review_snapshot(expected, &initial, &previous)?;
     let initial_sections = state_sections(&initial);
     if acknowledge
         .iter()
@@ -105,6 +133,9 @@ pub fn update(root: &Path, upgrade: bool, acknowledge: &[String]) -> Result<V> {
     project::prepare(root)?;
     // A cited Justfile may have gained the view recipe. Hash the final bytes.
     let mut state = cards::snapshot(root, None)?;
+    if expected.is_some() {
+        require_review_snapshot(expected, &state, &load_receipt(root, true)?)?;
+    }
     state["tests"] = previous.get("tests").cloned().unwrap_or(json!([]));
     let sections = state_sections(&state);
     for (key, review) in entries(&previous["reviews"]) {

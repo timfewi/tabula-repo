@@ -220,6 +220,7 @@ fn blocks(text: &str, re: &Regexes) -> Vec<Block> {
 pub(crate) struct Prose {
     definitions: BTreeMap<String, String>,
     base: String,
+    local_links: bool,
     re: Regexes,
 }
 
@@ -231,7 +232,7 @@ pub(crate) struct Section {
 
 impl Prose {
     /// `card_text` is the whole card, so references defined in any section resolve.
-    pub(crate) fn new(card_text: &str, card_path: &str) -> Self {
+    pub(crate) fn new(card_text: &str, card_path: &str, local_links: bool) -> Self {
         let re = Regexes::new();
         let mut definitions = BTreeMap::new();
         for block in blocks(card_text, &re) {
@@ -247,6 +248,7 @@ impl Prose {
         Prose {
             definitions,
             base,
+            local_links,
             re,
         }
     }
@@ -324,9 +326,13 @@ impl Prose {
                 "<a class=\"external\" href=\"{}\" rel=\"noopener noreferrer\">{label}</a>",
                 escape(&href)
             ),
-            Some((href, false)) => format!(
+            Some((href, false)) if self.local_links => format!(
                 "<a class=\"source\" href=\"{}\" title=\"{}\">{label}</a>",
                 escape(&href),
+                escape(target)
+            ),
+            Some((_, false)) => format!(
+                "<span class=\"link\" title=\"{}\">{label}</span>",
                 escape(target)
             ),
             None => format!("<span class=\"link\">{label}</span>"),
@@ -482,7 +488,7 @@ mod tests {
     use super::*;
 
     fn render(card: &str, path: &str) -> String {
-        let prose = Prose::new(card, path);
+        let prose = Prose::new(card, path, true);
         let section = prose.section(card);
         section.heading.unwrap_or_default() + &section.body
     }

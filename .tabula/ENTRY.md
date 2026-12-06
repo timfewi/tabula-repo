@@ -20,10 +20,12 @@ using the bounded [Markdown parser](../src/markdown.rs).
 
 The [HTML renderer](../src/view.rs) uses the same card inspection and receipt
 comparison to show section freshness, review assertions and test evidence on
-an offline [tablet page](../src/view.html) that explains each `.tabula` file in
-plain words. [Prose rendering](../src/prose.rs) reuses the parser's link and
-code rules, escapes raw HTML and keeps links inert unless clicked. The generated
-page is a snapshot and never updates the receipt. The [project integration](../src/project.rs) preserves
+a [chalkboard](../src/view.html). [Prose rendering](../src/prose.rs) reuses the
+parser's link and code rules and escapes raw HTML. The offline snapshot never
+updates the receipt. An opt-in [loopback session](../src/review_server.rs) lets
+people confirm selected sections using the normal update path; the shared
+baseline is refreshed only after confirmation and the displayed evidence must
+still match. The [project integration](../src/project.rs) preserves
 existing ignore rules and Just recipes while adding local-output exclusions
 and an optional `just tabula-view` shortcut. Initialization and updates refresh
 the page automatically; viewing after source changes leaves stale evidence
