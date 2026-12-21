@@ -149,7 +149,7 @@ These are separate evidence scopes:
   scan reported no findings in the text it scanned; this is not a binary audit.
 
 Automatic CI is intentionally limited to Ubuntu 24.04 x86-64 and ARM64 to avoid
-macOS/Windows runner costs. Bun 1.4.2 runs JavaScript adapters and tests; Node.js 26
+macOS/Windows runner costs. Bun 1.5.0 runs JavaScript adapters and tests; Node.js 26
 is retained for npm launcher compatibility. Actions are pinned to commit hashes,
 checkout credentials are not persisted, and tool caches are disabled.
 The publication review found macOS replay-fixture compilation failures and

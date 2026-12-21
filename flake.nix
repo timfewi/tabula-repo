@@ -75,7 +75,7 @@
               clippy
               just
               nodejs
-              bun
+              (import ./bun.nix pkgs)
               nixfmt
               shellcheck
             ];
