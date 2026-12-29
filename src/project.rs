@@ -1,15 +1,13 @@
 //! Small, bounded additions to a project's local Tabula workflow.
 use crate::storage::{read_file, safe_path, write_atomic, Error, Result};
-use std::{fs, path::Path};
+use std::{
+    fs,
+    path::Path,
+    process::{Command, Stdio},
+};
 
 const LIMIT: usize = 1024 * 1024;
 const GENERATED: [&str; 2] = ["/.tabula/state.json", "/.tabula/index.html"];
-
-struct Change {
-    name: &'static str,
-    data: Vec<u8>,
-    permissions: Option<fs::Permissions>,
-}
 
 fn read_optional(root: &Path, name: &str) -> Result<Option<(String, fs::Permissions)>> {
     let path = safe_path(root, name)?;
@@ -74,33 +72,47 @@ fn ignored_rules(text: &str) -> Vec<&'static str> {
         .collect()
 }
 
-fn has_view_recipe(text: &str) -> bool {
-    // Match declarations only, never indented recipe bodies. Parameters,
-    // attributes on previous lines, quiet recipes and aliases retain their owner.
-    let alias = regex::Regex::new(r"^alias[ \t]+tabula-view[ \t]*:=").unwrap();
-    text.trim_start_matches('\u{feff}').lines().any(|line| {
-        if alias.is_match(line) {
-            return true;
-        }
-        let Some(tail) = line
-            .strip_prefix("tabula-view")
-            .or_else(|| line.strip_prefix("@tabula-view"))
-        else {
-            return false;
-        };
-        if !tail.starts_with([' ', '\t', ':']) {
-            return false;
-        }
-        let tail = tail.trim_start_matches([' ', '\t']);
-        // A variable may legally share a recipe's name. Its assignment operator
-        // is not a recipe delimiter, even when the assigned value contains ':'.
-        !tail.starts_with(":=") && !tail.starts_with('=') && tail.contains(':')
-    })
+// Let Git resolve global ignores, local excludes, worktrees and negations.
+// Only an explicit "not ignored" permits edits in a checkout. An unavailable
+// Git or a failed lookup must not prevent a local receipt or view refresh.
+fn private_guide(root: &Path, ignore: &str) -> bool {
+    if !root.ancestors().any(|dir| dir.join(".git").exists()) {
+        // A project may have a .gitignore before git init.
+        return ignore
+            .trim_start_matches('\u{feff}')
+            .lines()
+            .rev()
+            .find_map(|line| match line.trim_end() {
+                ".tabula" | ".tabula/" | "/.tabula" | "/.tabula/" => Some(true),
+                "!.tabula" | "!.tabula/" | "!/.tabula" | "!/.tabula/" => Some(false),
+                _ => None,
+            })
+            .unwrap_or(false);
+    }
+    let status = Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args([
+            "-c",
+            "core.fsmonitor=false",
+            "check-ignore",
+            "--no-index",
+            "--quiet",
+            "--",
+            ".tabula/",
+        ])
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_COMMON_DIR")
+        .env_remove("GIT_INDEX_FILE")
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status();
+    !matches!(status, Ok(exit) if exit.code() == Some(1))
 }
 
-/// Ignore generated local files and add a browser shortcut to an existing
-/// Justfile. Existing recipes and all other file contents are preserved. All
-/// selected paths and file budgets are checked before the first write.
+/// Validate local output paths and exclude generated files for shared guides.
 pub fn prepare(root: &Path) -> Result<()> {
     let directory = safe_path(root, ".tabula")?;
     if directory.try_exists()? && !directory.is_dir() {
@@ -110,53 +122,25 @@ pub fn prepare(root: &Path) -> Result<()> {
     if output.try_exists()? && !output.is_file() {
         return Err(Error::new(".tabula/index.html must be a regular file").kind("unsafe"));
     }
-    let mut changes = Vec::new();
     let existing = read_optional(root, ".gitignore")?;
     let (mut ignore, permissions) = existing
         .map(|(text, permissions)| (text, Some(permissions)))
         .unwrap_or_default();
     let missing = ignored_rules(&ignore);
-    if !missing.is_empty() {
-        let mut lines = vec!["# Generated Tabula files (local to this checkout)."];
-        lines.extend(missing);
-        append(&mut ignore, &lines);
-        changes.push(Change {
-            name: ".gitignore",
-            data: ignore.into_bytes(),
-            permissions,
-        });
+    if missing.is_empty() || private_guide(root, &ignore) {
+        return Ok(());
     }
-    for name in ["Justfile", "justfile", ".justfile"] {
-        let Some((mut text, permissions)) = read_optional(root, name)? else {
-            continue;
-        };
-        if !has_view_recipe(&text) {
-            append(
-                &mut text,
-                &[
-                    "# Refresh and open the local Tabula overview.",
-                    "tabula-view:",
-                    "    @tabula view . --open",
-                ],
-            );
-            changes.push(Change {
-                name,
-                data: text.into_bytes(),
-                permissions: Some(permissions),
-            });
-        }
-        break;
-    }
-    if changes.iter().any(|change| change.data.len() > LIMIT) {
+    let mut lines = vec!["# Generated Tabula files (local to this checkout)."];
+    lines.extend(missing);
+    append(&mut ignore, &lines);
+    if ignore.len() > LIMIT {
         return Err(
             Error::new(format!("project integration exceeds {LIMIT} bytes")).kind("oversized"),
         );
     }
-    for change in changes {
-        write_atomic(root, change.name, &change.data)?;
-        if let Some(permissions) = change.permissions {
-            fs::set_permissions(safe_path(root, change.name)?, permissions)?;
-        }
+    write_atomic(root, ".gitignore", ignore.as_bytes())?;
+    if let Some(permissions) = permissions {
+        fs::set_permissions(safe_path(root, ".gitignore")?, permissions)?;
     }
     Ok(())
 }

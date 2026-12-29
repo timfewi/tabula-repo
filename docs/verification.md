@@ -175,3 +175,11 @@ Registry ownership and publication remain unverified. The owner-approved source
 destination is `timfewi/tabula-repo`; source visibility is separate from
 package publication. No package release or host activation is part of this
 verification. Rust, successful tests and static scans alone are not a safety proof.
+
+## Private guides and Justfiles
+
+On Linux x86-64, Cargo formatting, Clippy with warnings denied and 96 Rust
+tests passed. The CLI tests cover unchanged Justfiles, refreshed local outputs,
+Git's local exclude file and a project override. A separate local run verified
+global directory exclusions and all seven freshly scaffolded project types.
+The earlier recipe checks above describe the previous integration.

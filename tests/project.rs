@@ -16,8 +16,7 @@ fn integration_preserves_files_and_is_idempotent() {
     assert!(ignore.starts_with(original_ignore));
     assert_eq!(ignore.matches("/.tabula/state.json").count(), 1);
     assert_eq!(ignore.matches("/.tabula/index.html").count(), 1);
-    assert!(just.starts_with(original_just));
-    assert!(just.contains("tabula-view:\n    @tabula view . --open\n"));
+    assert_eq!(just, original_just);
     project::prepare(root).unwrap();
     assert_eq!(fs::read_to_string(root.join(".gitignore")).unwrap(), ignore);
     assert_eq!(fs::read_to_string(root.join("Justfile")).unwrap(), just);
@@ -83,39 +82,44 @@ fn existing_view_recipes_and_aliases_keep_their_owner() {
 }
 
 #[test]
-fn variable_named_like_the_view_does_not_hide_the_recipe() {
-    for source in [
-        "tabula-view := 'value'\n",
-        "tabula-view:='https://example.invalid:443'\n",
-    ] {
+fn whole_directory_rules_leave_project_files_untouched() {
+    for rule in [".tabula/", "/.tabula/", ".tabula", "/.tabula"] {
         let temp = tempfile::tempdir().unwrap();
-        let path = temp.path().join("Justfile");
-        fs::write(&path, source).unwrap();
-        project::prepare(temp.path()).unwrap();
-        let integrated = fs::read_to_string(&path).unwrap();
-        assert!(integrated.starts_with(source));
-        assert!(integrated.contains("\ntabula-view:\n    @tabula view . --open\n"));
-        project::prepare(temp.path()).unwrap();
-        assert_eq!(fs::read_to_string(path).unwrap(), integrated);
+        let root = temp.path();
+        let ignore = format!("# Private notes\r\n{rule}\r\n");
+        fs::write(root.join(".gitignore"), &ignore).unwrap();
+        project::prepare(root).unwrap();
+        assert_eq!(fs::read_to_string(root.join(".gitignore")).unwrap(), ignore);
     }
 }
 
 #[test]
-fn invalid_justfile_prevents_even_the_planned_ignore_write() {
+fn unrelated_justfiles_are_not_read_or_modified() {
+    for name in ["Justfile", "justfile", ".justfile"] {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join(name);
+        fs::write(&path, [0xff, 0xfe]).unwrap();
+        project::prepare(temp.path()).unwrap();
+        assert_eq!(fs::read(path).unwrap(), [0xff, 0xfe]);
+    }
+}
+
+#[test]
+fn invalid_ignore_files_are_refused() {
     for invalid in [vec![0xff, 0xfe], vec![b'x'; 1024 * 1024 + 1]] {
         let temp = tempfile::tempdir().unwrap();
-        fs::write(temp.path().join("Justfile"), invalid).unwrap();
+        fs::write(temp.path().join(".gitignore"), &invalid).unwrap();
         assert!(project::prepare(temp.path()).is_err());
-        assert!(!temp.path().join(".gitignore").exists());
+        assert_eq!(fs::read(temp.path().join(".gitignore")).unwrap(), invalid);
     }
 }
 
 #[test]
 fn directory_targets_are_refused_before_mutation() {
     let temp = tempfile::tempdir().unwrap();
-    fs::create_dir(temp.path().join("Justfile")).unwrap();
+    fs::create_dir(temp.path().join(".gitignore")).unwrap();
     assert!(project::prepare(temp.path()).is_err());
-    assert!(!temp.path().join(".gitignore").exists());
+    assert!(temp.path().join(".gitignore").is_dir());
 }
 
 #[test]
@@ -130,7 +134,7 @@ fn invalid_output_path_prevents_integration_writes() {
 #[test]
 fn symlink_targets_are_refused_before_mutation() {
     use std::os::unix::fs::symlink;
-    for target in [".gitignore", "Justfile", ".tabula/index.html"] {
+    for target in [".gitignore", ".tabula/index.html"] {
         let temp = tempfile::tempdir().unwrap();
         let outside = tempfile::tempdir().unwrap();
         let original = b"keep this file\n";

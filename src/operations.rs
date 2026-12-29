@@ -131,7 +131,7 @@ fn update_with_snapshot(
         ));
     }
     project::prepare(root)?;
-    // A cited Justfile may have gained the view recipe. Hash the final bytes.
+    // A cited .gitignore may have gained output rules. Hash the final bytes.
     let mut state = cards::snapshot(root, None)?;
     if expected.is_some() {
         require_review_snapshot(expected, &state, &load_receipt(root, true)?)?;

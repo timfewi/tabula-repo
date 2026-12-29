@@ -44,13 +44,80 @@ fn init_and_update_generate_an_ignored_view_and_preserve_existing_project_files(
         assert_eq!(ignore.lines().filter(|line| *line == name).count(), 1);
     }
     let recipes = fs::read_to_string(root.join("Justfile")).unwrap();
-    assert!(recipes.starts_with("# Existing task\ntest:\n    echo test\n"));
-    assert!(recipes.contains("tabula-view:"));
-    assert!(recipes.contains("tabula view . --open"));
+    assert_eq!(recipes, "# Existing task\ntest:\n    echo test\n");
     assert!(root.join(".tabula/index.html").is_file());
     assert_eq!(json(root, &["update", ".", "--json"])["status"], "updated");
     assert_eq!(fs::read_to_string(root.join(".gitignore")).unwrap(), ignore);
     assert_eq!(fs::read_to_string(root.join("Justfile")).unwrap(), recipes);
+}
+
+#[test]
+fn private_guide_refreshes_only_local_outputs() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    fs::write(root.join("README.md"), "Before").unwrap();
+    fs::write(root.join(".gitignore"), "/.tabula/\n").unwrap();
+    fs::write(root.join("justfile"), "build:\n    true\n").unwrap();
+    json(root, &["init", "--purpose", "Private", "--json"]);
+    let receipt = root.join(".tabula/state.json");
+    let html = root.join(".tabula/index.html");
+    let before = fs::read(&receipt).unwrap();
+    fs::write(root.join("README.md"), "After").unwrap();
+    fs::remove_file(&html).unwrap();
+    json(root, &["update", "--json"]);
+    assert_ne!(fs::read(receipt).unwrap(), before);
+    assert!(html.is_file());
+    assert_eq!(json(root, &["view", "--json"])["state"], "current");
+    assert_eq!(fs::read(root.join(".gitignore")).unwrap(), b"/.tabula/\n");
+    assert_eq!(
+        fs::read(root.join("justfile")).unwrap(),
+        b"build:\n    true\n"
+    );
+}
+
+#[test]
+fn git_local_exclude_and_project_override_are_respected() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    // Git is optional in standalone and packaged builds.
+    let mut git = Command::new("git");
+    git.current_dir(root)
+        .args(["init", "--quiet", "--template="]);
+    for (name, _) in std::env::vars_os() {
+        if name.to_string_lossy().starts_with("GIT_") {
+            git.env_remove(name);
+        }
+    }
+    let status = git
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("GIT_CONFIG_GLOBAL", "")
+        .status();
+    if matches!(&status, Err(e) if e.kind() == std::io::ErrorKind::NotFound) {
+        return;
+    }
+    assert!(status.unwrap().success());
+    fs::create_dir_all(root.join(".git/info")).unwrap();
+    fs::write(root.join(".git/info/exclude"), "/.tabula/\n").unwrap();
+    fs::write(root.join("README.md"), "Source").unwrap();
+    let invoke = |args: &[&str]| {
+        let output = Command::new(env!("CARGO_BIN_EXE_tabula"))
+            .current_dir(root)
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .env("GIT_CONFIG_GLOBAL", "")
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+    };
+    invoke(&["init", "--purpose", "Private"]);
+    invoke(&["update"]);
+    invoke(&["view"]);
+    assert!(!root.join(".gitignore").exists());
+    fs::write(root.join(".gitignore"), "!/.tabula/\n").unwrap();
+    invoke(&["update"]);
+    let rules = fs::read_to_string(root.join(".gitignore")).unwrap();
+    assert!(rules.starts_with("!/.tabula/\n"));
+    assert!(rules.contains("/.tabula/state.json"));
 }
 
 #[test]
@@ -89,7 +156,7 @@ fn unavailable_browser_preserves_the_successfully_generated_html() {
 }
 
 #[test]
-fn update_hashes_a_cited_justfile_after_adding_the_view_recipe() {
+fn update_and_view_leave_a_cited_justfile_unchanged() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path();
     fs::create_dir(root.join(".tabula")).unwrap();
@@ -102,10 +169,14 @@ fn update_hashes_a_cited_justfile_after_adding_the_view_recipe() {
     json(root, &["update", ".", "--json"]);
     assert_eq!(json(root, &["check", ".", "--json"])["status"], "current");
     assert_eq!(json(root, &["view", ".", "--json"])["state"], "current");
+    assert_eq!(
+        fs::read(root.join("Justfile")).unwrap(),
+        b"test:\n    echo test\n"
+    );
 }
 
 #[test]
-fn init_hashes_registered_topic_sources_after_adding_the_view_recipe() {
+fn init_hashes_registered_topic_sources_without_editing_them() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path();
     fs::create_dir(root.join(".tabula")).unwrap();
@@ -120,7 +191,7 @@ fn init_hashes_registered_topic_sources_after_adding_the_view_recipe() {
     fs::write(root.join(".tabula/workflow.md"), topic).unwrap();
     json(root, &["init", ".", "--purpose", "Fixture", "--json"]);
     let recipes = fs::read(root.join("Justfile")).unwrap();
-    assert!(String::from_utf8_lossy(&recipes).contains("tabula-view:"));
+    assert_eq!(recipes, b"test:\n    echo test\n");
     let receipt: Value =
         serde_json::from_slice(&fs::read(root.join(".tabula/state.json")).unwrap()).unwrap();
     assert_eq!(

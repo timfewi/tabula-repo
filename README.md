@@ -52,18 +52,19 @@ It does not read files or contact a server.
 
 Links are relative to the card: `../src/greet.js` points from `.tabula` into `src`.
 The [learning example](examples/hello/README.md) is ready to copy into a temporary
-folder. Commit the guide. `init` and `update` generate a local receipt and an
-offline HTML overview, and add `/.tabula/state.json` and `/.tabula/index.html`
-to the project's `.gitignore`, preserving existing rules. If a Justfile exists,
-Tabula adds `just tabula-view` without replacing an existing recipe. It never
-stages or commits files.
+folder. `init` and `update` generate a local receipt and an offline HTML
+overview. To keep guides private, add `/.tabula/` to `.git/info/exclude`
+or `.tabula/` to your global Git ignore file before initialization. When
+Git ignores the directory, Tabula leaves project files alone. Git continues
+to track any files already in the index.
+
+For shared guides, Tabula adds rules for the generated receipt and HTML to
+`.gitignore` as needed. Tabula never edits Justfiles, stages or commits files.
 
 Open `.tabula/index.html` directly in your browser, or refresh and open it with:
 
 ```sh
 tabula view . --open
-# In projects with a Justfile:
-just tabula-view
 ```
 
 The chalkboard puts the guide first, with search, status filters and separate

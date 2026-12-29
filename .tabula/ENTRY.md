@@ -26,9 +26,10 @@ parser's link and code rules and escapes raw HTML. The offline snapshot never
 updates the receipt. An opt-in [loopback session](../src/review_server.rs) lets
 people confirm selected sections using the normal update path; the shared
 baseline is refreshed only after confirmation and the displayed evidence must
-still match. The [project integration](../src/project.rs) preserves
-existing ignore rules and Just recipes while adding local-output exclusions
-and an optional `just tabula-view` shortcut. Initialization and updates refresh
+still match. The [project integration](../src/project.rs) validates output paths
+and skips shared ignore edits for private guides. It never writes Justfiles.
+[CLI tests](../tests/view_cli.rs) verify that updates refresh local receipts and
+HTML while preserving project files. Initialization and updates refresh
 the page automatically; viewing after source changes leaves stale evidence
 visible until an explicit update.
 
