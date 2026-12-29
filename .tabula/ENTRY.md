@@ -10,7 +10,8 @@ The [CLI](../src/cli.rs) dispatches eight explicit commands to the Rust library.
 After a successful `init`, its text output suggests how to link the guide from
 agent instructions without editing those files or changing the JSON output.
 [Operations](../src/operations.rs) keep freshness, review and caller-supplied test
-assertions separate. The [card reader](../src/cards.rs) resolves registered cards
+assertions separate. Initialization links `.githooks/checks/config.json` without
+running its checks. The [card reader](../src/cards.rs) resolves registered cards
 using the bounded [Markdown parser](../src/markdown.rs).
 [Receipts](../src/receipts.rs) retain versions 1–3 and explicit migration.
 [Context selection](../src/context.rs) preserves whole sections within byte budgets.

@@ -159,8 +159,8 @@ migration is explicit with `tabula update --upgrade`. Python module imports are
 replaced by the Rust library. The Nix `default` and `tabula` attributes remain
 as the supported package attributes.
 
-A `.project-checks.json` in a user's project remains an ordinary declaring file
-for `init`. Tabula can cite and hash it; it never invokes a runner from it.
+`tabula init` can cite and hash `.githooks/checks/config.json` as a source.
+It never runs the checks declared in that file.
 
 ## Development and privacy
 

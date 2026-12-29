@@ -38,7 +38,7 @@ pub fn initialize(root: &Path, purpose: &str) -> Result<V> {
         "README.md",
         "AGENTS.md",
         "flake.nix",
-        ".project-checks.json",
+        ".githooks/checks/config.json",
         "pyproject.toml",
         "package.json",
         "Cargo.toml",

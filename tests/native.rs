@@ -48,10 +48,13 @@ fn native_binary_needs_no_interpreter_or_checkout() {
     assert!(p.stderr.is_empty());
 }
 #[test]
-fn project_check_manifest_remains_input_without_execution() {
+fn checkflow_manifest_is_an_input_without_execution() {
+    let name = ".githooks/checks/config.json";
     let temp = tempfile::tempdir().unwrap();
+    let file = temp.path().join(name);
+    fs::create_dir_all(file.parent().unwrap()).unwrap();
     fs::write(
-        temp.path().join(".project-checks.json"),
+        file,
         r#"{"checks":[{"argv":["touch","SHOULD_NOT_EXIST"]}]}"#,
     )
     .unwrap();
